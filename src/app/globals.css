@@ -200,3 +200,38 @@ body {
     font-size: 1.875rem;
   }
 }
+
+/* Homepage hero */
+.home-hero {
+  background:
+    radial-gradient(60% 80% at 82% 40%, #23764a 0%, transparent 70%),
+    radial-gradient(40% 50% at 0% 100%, rgb(214 236 122 / 0.1) 0%, transparent 70%),
+    linear-gradient(160deg, #14532d 0%, #0d3a22 60%, #0b311d 100%);
+}
+
+.hero-focus {
+  outline: none;
+}
+
+.hero-focus:focus-visible {
+  outline: 2px solid #d6ec7a;
+  outline-offset: 3px;
+}
+
+.hero-search:focus-within {
+  outline: 3px solid #d6ec7a;
+  outline-offset: 2px;
+}
+
+.storefront .hero-search input#home-search {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  outline: none;
+}
+
+.hero-search .btn-primary:focus-visible {
+  outline-offset: -4px;
+  outline-color: #fff;
+}

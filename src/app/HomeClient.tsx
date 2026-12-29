@@ -5,10 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import Header from "@/components/Header";
-import Banner from "@/components/Banner";
+import Hero from "@/components/Hero";
 import Sidebar from "@/components/Sidebar";
 import ProductGrid from "@/components/ProductGrid";
-import BannerHighlight from "@/components/BannerHighlight";
 import RightNavbar from "@/components/RightNavbar";
 
 const Recommendations = dynamic(() => import("@/components/Recommendations"), {
@@ -37,9 +36,7 @@ const Recommendations = dynamic(() => import("@/components/Recommendations"), {
 });
 
 const Footer = dynamic(() => import("@/components/Footer"));
-import { highlightBanners } from "@/data/mockData";
 import { useProducts, useHighlightProducts } from "@/hooks/useProducts";
-import { useBanners } from "@/hooks/useBanners";
 
 export default function HomeClient() {
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -49,24 +46,10 @@ export default function HomeClient() {
   const { products: categoryProducts, isLoading: isLoadingCategory } = useProducts(
     selectedCategory !== "all" ? selectedCategory : undefined
   );
-  const { banners, isLoading: isLoadingBanner } = useBanners();
 
   // Determine which products to show and loading state
   const products = selectedCategory === "all" ? highlightProducts : categoryProducts;
   const isLoading = selectedCategory === "all" ? isLoadingHighlight : isLoadingCategory;
-
-  // Get banner data
-  const bannerHighlight = banners.length > 0
-    ? {
-        title: banners[0].title,
-        description: banners[0].description,
-        image: banners[0].image,
-        link: banners[0].link,
-        buttonText: banners[0].buttonText || "ดูเพิ่มเติม",
-      }
-    : isLoadingBanner
-    ? null
-    : highlightBanners[0];
 
   const handleCategoryChange = (categoryId: string) => {
     setSelectedCategory(categoryId);
@@ -75,7 +58,7 @@ export default function HomeClient() {
   return (
     <div className="min-h-screen">
       <Header />
-      <Banner />
+      <Hero />
       <RightNavbar />
       
       {/* Main Product Area */}
@@ -89,39 +72,10 @@ export default function HomeClient() {
             />
           </div>
 
-          {/* Main Content - Banner Highlight & Product Grid */}
-          <main className="flex-1">
-            {/* Banner Highlight */}
-            {(() => {
-              if (isLoadingBanner && !bannerHighlight) {
-                return (
-                  <div className="relative block w-full h-64 md:h-80 rounded-lg overflow-hidden mb-6 bg-gray-200 animate-pulse">
-                    <div className="absolute inset-0 bg-gradient-to-r from-gray-300/60 via-gray-200/40 to-transparent" />
-                    <div className="absolute inset-0 flex items-center p-6 md:p-10">
-                      <div className="max-w-md w-full space-y-4">
-                        <div className="h-8 md:h-10 bg-gray-300 rounded-md w-3/4" />
-                        <div className="h-5 bg-gray-300 rounded-md w-full" />
-                        <div className="h-5 bg-gray-300 rounded-md w-2/3" />
-                      </div>
-                    </div>
-                  </div>
-                );
-              }
-              if (bannerHighlight) {
-                return (
-                  <BannerHighlight
-                    title={bannerHighlight.title}
-                    description={bannerHighlight.description}
-                    image={bannerHighlight.image}
-                    link={bannerHighlight.link}
-                  />
-                );
-              }
-              return null;
-            })()}
-
+          {/* Main Content - Product Grid */}
+          <main className="min-w-0 flex-1">
             {/* Product Highlight Section */}
-            <div className="mt-8">
+            <div>
               <div className="mb-6 flex items-center justify-between gap-4">
                 <h2 className="section-heading">
                   {selectedCategory === "all" ? "สินค้าขายดี" : "สินค้าในหมวดหมู่"}
