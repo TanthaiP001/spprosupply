@@ -89,7 +89,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://fastly.picsum.photos" />
       </head>
       <body
-        className={`${inter.variable} ${notoSansThai.variable} antialiased`}
+        className={`${inter.variable} ${notoSansThai.variable} storefront antialiased`}
       >
         <SWRProvider>
           <AuthProvider>

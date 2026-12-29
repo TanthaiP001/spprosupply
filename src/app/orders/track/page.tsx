@@ -3,6 +3,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import Header from "@/components/Header";
+import PageIntro from "@/components/PageIntro";
 const Footer = dynamic(() => import("@/components/Footer"));
 import RightNavbar from "@/components/RightNavbar";
 import { Search, Package, CheckCircle, XCircle, Truck, Clock, MapPin, Phone, Mail } from "lucide-react";
@@ -129,25 +130,21 @@ export default function TrackOrderPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       <Header />
       <RightNavbar />
 
       {/* Banner */}
-      <div className="border-b border-gray-100 bg-gray-50">
-        <div className="container-custom py-8">
-          <h1 className="text-3xl md:text-4xl font-light text-gray-900 tracking-tight">
-            ติดตามสถานะคำสั่งซื้อ
-          </h1>
-          <p className="text-gray-600 mt-2">ตรวจสอบสถานะคำสั่งซื้อของคุณด้วยหมายเลขคำสั่งซื้อ</p>
-        </div>
-      </div>
+      <PageIntro
+        title="ติดตามสถานะคำสั่งซื้อ"
+        description="ตรวจสอบสถานะคำสั่งซื้อด้วยหมายเลขคำสั่งซื้อ"
+      />
 
       <div className="container-custom py-12">
         <div className="max-w-3xl mx-auto">
           {/* Search Form */}
-          <div className="bg-white border border-gray-200 rounded-lg p-6 mb-8">
-            <form onSubmit={handleSearch} className="flex gap-4">
+          <div className="panel mb-8 p-6">
+            <form onSubmit={handleSearch} className="flex flex-col gap-4 sm:flex-row">
               <div className="flex-1">
                 <label htmlFor="order-number" className="block text-sm font-medium text-gray-700 mb-2">
                   หมายเลขคำสั่งซื้อ
@@ -158,14 +155,14 @@ export default function TrackOrderPage() {
                   value={orderNumber}
                   onChange={(e) => setOrderNumber(e.target.value.toUpperCase())}
                   placeholder="เช่น ORD-1234567890-ABC123"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent"
+                  className="field"
                 />
               </div>
               <div className="flex items-end">
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="flex min-h-11 items-center gap-2 rounded-md bg-green-700 px-6 py-3 text-white transition-colors hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-gray-400"
+                  className="btn-primary w-full sm:w-auto"
                 >
                   <Search className="w-5 h-5" />
                   {isLoading ? "กำลังค้นหา..." : "ค้นหา"}
@@ -184,7 +181,7 @@ export default function TrackOrderPage() {
           {order && (
             <div className="space-y-6">
               {/* Order Status Card */}
-              <div className="bg-white border border-gray-200 rounded-lg p-6">
+              <div className="panel p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h2 className="text-xl font-semibold text-gray-900 mb-1">
@@ -219,7 +216,7 @@ export default function TrackOrderPage() {
               </div>
 
               {/* Customer Information */}
-              <div className="bg-white border border-gray-200 rounded-lg p-6">
+              <div className="panel p-6">
                 <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
                   <MapPin className="w-5 h-5" />
                   ข้อมูลการจัดส่ง
@@ -261,7 +258,7 @@ export default function TrackOrderPage() {
               </div>
 
               {/* Order Items */}
-              <div className="bg-white border border-gray-200 rounded-lg p-6">
+              <div className="panel p-6">
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">รายการสินค้า</h3>
                 <div className="space-y-4">
                   {order.items.map((item) => (
@@ -297,7 +294,7 @@ export default function TrackOrderPage() {
               </div>
 
               {/* Order Summary */}
-              <div className="bg-white border border-gray-200 rounded-lg p-6">
+              <div className="panel p-6">
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">สรุปการสั่งซื้อ</h3>
                 <div className="space-y-3">
                   <div className="flex justify-between text-sm">
@@ -327,7 +324,7 @@ export default function TrackOrderPage() {
 
               {/* Payment Slip */}
               {order.paymentSlip && (
-                <div className="bg-white border border-gray-200 rounded-lg p-6">
+                <div className="panel p-6">
                   <h3 className="text-lg font-semibold text-gray-900 mb-4">สลิปการโอนเงิน</h3>
                   <Link href={order.paymentSlip} target="_blank" className="inline-block">
                     <div className="relative w-full max-w-md border border-gray-200 rounded-md overflow-hidden">
@@ -345,7 +342,7 @@ export default function TrackOrderPage() {
               )}
 
               {/* Help Section */}
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
+              <div className="rounded-2xl border border-green-800/15 bg-green-50 p-6">
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">ต้องการความช่วยเหลือ?</h3>
                 <p className="text-sm text-gray-700 mb-4">
                   หากมีคำถามเกี่ยวกับคำสั่งซื้อของคุณ กรุณาติดต่อเรา
@@ -353,13 +350,13 @@ export default function TrackOrderPage() {
                 <div className="flex flex-wrap gap-4">
                   <Link
                     href="/contact"
-                    className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm"
+                    className="btn-primary"
                   >
                     ติดต่อเรา
                   </Link>
                   <Link
                     href="/payment"
-                    className="px-4 py-2 bg-white text-blue-600 border border-blue-600 rounded-md hover:bg-blue-50 transition-colors text-sm"
+                    className="btn-secondary"
                   >
                     วิธีการชำระเงิน
                   </Link>
@@ -370,7 +367,7 @@ export default function TrackOrderPage() {
 
           {/* Instructions */}
           {!order && !error && (
-            <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
+            <div className="panel p-6">
               <h3 className="text-lg font-semibold text-gray-900 mb-3">วิธีค้นหาคำสั่งซื้อ</h3>
               <ul className="space-y-2 text-sm text-gray-700">
                 <li className="flex items-start gap-2">

@@ -20,7 +20,7 @@ export default function Recommendations() {
   const displayProducts = recommendedProducts.slice(0, SLIDES_LIMIT);
 
   return (
-    <section aria-labelledby="recommendations-heading" className="content-auto bg-white py-12">
+    <section aria-labelledby="recommendations-heading" className="content-auto border-t border-green-900/10 bg-white py-12">
       <div className="container-custom">
         <div className="mb-6 flex items-center justify-between gap-4">
           <h2 id="recommendations-heading" className="section-heading">

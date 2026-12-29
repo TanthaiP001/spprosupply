@@ -27,7 +27,7 @@ export default function DownloadSection() {
   return (
     <>
       <div className="border-t border-gray-100 pt-8 mt-8">
-        <h3 className="text-base font-light text-gray-900 mb-6 tracking-wide uppercase">ดาวน์โหลด</h3>
+        <h3 className="mb-4 text-sm font-semibold text-green-900">ดาวน์โหลด</h3>
         
         <div className="space-y-2">
           <div className="w-full flex items-center gap-4 p-3.5 border border-gray-200 hover:border-gray-300 hover:bg-gray-50/50 transition-all text-left group rounded-md">

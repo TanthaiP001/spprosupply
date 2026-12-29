@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import Header from "@/components/Header";
+import PageIntro from "@/components/PageIntro";
 const Footer = dynamic(() => import("@/components/Footer"));
 import RightNavbar from "@/components/RightNavbar";
 import { useCart } from "@/contexts/CartContext";
@@ -258,17 +259,17 @@ export default function CartPage() {
 
   if (successOrderNumber) {
     return (
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen">
         <Header />
         <RightNavbar />
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
-          <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+          <div className="panel w-full max-w-md p-6">
             <div className="text-center mb-6">
               <div className="inline-flex w-14 h-14 rounded-full bg-green-100 items-center justify-center mb-4">
                 <Check className="w-7 h-7 text-green-600" />
               </div>
-              <h3 className="text-xl font-light text-gray-900 mb-2">สั่งซื้อสำเร็จ!</h3>
-              <p className="text-sm font-light text-gray-600">หมายเลขคำสั่งซื้อของคุณ</p>
+              <h3 className="mb-2 text-xl font-bold text-green-950">สั่งซื้อสำเร็จ</h3>
+              <p className="text-sm text-[#3d4d42]">หมายเลขคำสั่งซื้อของคุณ</p>
             </div>
             <div className="flex items-center justify-center gap-3 mb-4">
               <span className="text-2xl font-mono font-semibold text-gray-900 tracking-wider">
@@ -299,7 +300,7 @@ export default function CartPage() {
             <button
               type="button"
               onClick={closeSuccessModal}
-              className="w-full bg-black text-white py-3 px-4 hover:bg-gray-800 transition-colors text-sm font-light rounded"
+              className="btn-primary w-full"
             >
               ไปหน้าหลัก
             </button>
@@ -312,12 +313,12 @@ export default function CartPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen">
         <Header />
         <RightNavbar />
         <div className="container-custom py-24">
           <div className="text-center">
-            <p className="text-gray-400 font-light">กำลังโหลด...</p>
+            <p className="text-[#3d4d42]">กำลังโหลด...</p>
           </div>
         </div>
         <Footer />
@@ -327,18 +328,18 @@ export default function CartPage() {
 
   if (cartProducts.length === 0) {
     return (
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen">
         <Header />
         <RightNavbar />
         <div className="container-custom py-24">
           <div className="text-center max-w-md mx-auto">
-            <h1 className="text-3xl font-light text-gray-900 mb-4">ตะกร้าสินค้าว่าง</h1>
-            <p className="text-sm font-light text-gray-500 mb-8">
+            <h1 className="mb-3 text-3xl font-bold text-green-950">ตะกร้าสินค้าว่าง</h1>
+            <p className="mb-8 text-sm text-[#3d4d42]">
               ยังไม่มีสินค้าในตะกร้าของคุณ
             </p>
             <Link
               href="/products"
-              className="inline-block bg-black text-white px-6 py-3 hover:bg-gray-900 transition-colors text-sm font-light"
+              className="btn-primary"
             >
               ไปเลือกซื้อสินค้า
             </Link>
@@ -350,18 +351,12 @@ export default function CartPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       <Header />
       <RightNavbar />
 
       {/* Banner */}
-      <div className="border-b border-gray-100 bg-gray-50">
-        <div className="container-custom py-8">
-          <h1 className="text-3xl md:text-4xl font-light text-gray-900 tracking-tight">
-            ตะกร้าสินค้า
-          </h1>
-        </div>
-      </div>
+      <PageIntro title="ตะกร้าสินค้า" description="ตรวจสอบรายการ แล้วกรอกข้อมูลจัดส่งและแนบสลิปโอนเงิน" />
 
       <div className="container-custom py-12">
         <form onSubmit={handleSubmit}>
@@ -369,8 +364,8 @@ export default function CartPage() {
             {/* Left Column - Cart Items & Form */}
             <div className="lg:col-span-2 space-y-8">
               {/* Cart Items */}
-              <div className="bg-white border border-gray-100 rounded-lg p-6">
-                <h2 className="text-lg font-light text-gray-900 mb-6 uppercase tracking-wider">
+              <div className="panel p-6">
+                <h2 className="mb-6 text-lg font-semibold text-green-950">
                   สินค้าในตะกร้า ({cartProducts.length})
                 </h2>
                 <div className="space-y-6">
@@ -382,7 +377,7 @@ export default function CartPage() {
                       {/* Product Image */}
                       <Link
                         href={`/products/${item.slug || item.id}`}
-                        className="w-full md:w-24 h-24 bg-gray-50 rounded-lg overflow-hidden flex-shrink-0"
+                          className="h-24 w-full shrink-0 overflow-hidden rounded-xl bg-[#f3f6f2] md:w-24"
                       >
                         <Image
                           src={item.image}
@@ -391,7 +386,7 @@ export default function CartPage() {
                           height={96}
                           sizes="(max-width: 768px) 100vw, 96px"
                           loading="lazy"
-                          className="w-full h-full object-cover"
+                          className="h-full w-full object-contain p-1"
                         />
                       </Link>
 
@@ -399,17 +394,17 @@ export default function CartPage() {
                       <div className="flex-1 min-w-0">
                         <Link
                           href={`/products/${item.slug || item.id}`}
-                          className="text-base font-light text-gray-900 hover:text-black transition-colors mb-2 block"
+                          className="mb-2 block text-base font-medium text-green-950 hover:text-green-800"
                         >
                           {item.name}
                         </Link>
-                        <div className="text-lg font-light text-gray-900 mb-4">
+                        <div className="mb-4 text-lg font-bold text-green-900">
                           {formatPrice(item.price)}
                         </div>
 
                         {/* Quantity Controls */}
                         <div className="flex items-center gap-4">
-                          <div className="flex items-center border border-gray-200 rounded-md">
+                          <div className="flex items-center rounded-xl border border-green-900/15">
                             <button
                               type="button"
                               onClick={() => updateQuantity(item.id, item.quantity - 1)}
@@ -417,7 +412,7 @@ export default function CartPage() {
                             >
                               <Minus className="w-4 h-4 text-gray-600" />
                             </button>
-                            <span className="px-4 py-2 text-sm font-light text-gray-900 min-w-[3rem] text-center">
+                            <span className="min-w-[3rem] px-4 py-2 text-center text-sm font-semibold text-green-950">
                               {item.quantity}
                             </span>
                             <button
@@ -435,7 +430,7 @@ export default function CartPage() {
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
-                          <div className="ml-auto text-base font-light text-gray-900">
+                          <div className="ml-auto text-base font-semibold text-green-950">
                             {formatPrice(item.price * item.quantity)}
                           </div>
                         </div>
@@ -446,13 +441,13 @@ export default function CartPage() {
               </div>
 
               {/* Shipping Information Form */}
-              <div className="bg-white border border-gray-100 rounded-lg p-6">
-                <h2 className="text-lg font-light text-gray-900 mb-6 uppercase tracking-wider">
+              <div className="panel p-6">
+                <h2 className="mb-6 text-lg font-semibold text-green-950">
                   ข้อมูลการจัดส่ง
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-light text-gray-500 mb-2 uppercase tracking-wider">
+                    <label className="field-label">
                       ชื่อ *
                     </label>
                     <input
@@ -462,12 +457,12 @@ export default function CartPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, firstName: e.target.value })
                       }
-                      className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light"
+                      className="field"
                       placeholder="ชื่อ"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-light text-gray-500 mb-2 uppercase tracking-wider">
+                    <label className="field-label">
                       นามสกุล *
                     </label>
                     <input
@@ -477,12 +472,12 @@ export default function CartPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, lastName: e.target.value })
                       }
-                      className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light"
+                      className="field"
                       placeholder="นามสกุล"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-light text-gray-500 mb-2 uppercase tracking-wider">
+                    <label className="field-label">
                       เบอร์โทรศัพท์ *
                     </label>
                     <input
@@ -492,12 +487,12 @@ export default function CartPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, phone: e.target.value })
                       }
-                      className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light"
+                      className="field"
                       placeholder="081-234-5678"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-light text-gray-500 mb-2 uppercase tracking-wider">
+                    <label className="field-label">
                       LINE *
                     </label>
                     <input
@@ -507,12 +502,12 @@ export default function CartPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
                       }
-                      className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light"
+                      className="field"
                       placeholder="@lineid หรือ เบอร์โทรที่ใช้ LINE"
                     />
                   </div>
                   <div className="md:col-span-2">
-                    <label className="block text-xs font-light text-gray-500 mb-2 uppercase tracking-wider">
+                    <label className="field-label">
                       ที่อยู่ *
                     </label>
                     <textarea
@@ -522,12 +517,12 @@ export default function CartPage() {
                         setFormData({ ...formData, address: e.target.value })
                       }
                       rows={3}
-                      className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light resize-none"
+                      className="field resize-none"
                       placeholder="ที่อยู่"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-light text-gray-500 mb-2 uppercase tracking-wider">
+                    <label className="field-label">
                       อำเภอ/เขต *
                     </label>
                     <input
@@ -537,12 +532,12 @@ export default function CartPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, district: e.target.value })
                       }
-                      className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light"
+                      className="field"
                       placeholder="อำเภอ/เขต"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-light text-gray-500 mb-2 uppercase tracking-wider">
+                    <label className="field-label">
                       จังหวัด *
                     </label>
                     <input
@@ -552,12 +547,12 @@ export default function CartPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, province: e.target.value })
                       }
-                      className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light"
+                      className="field"
                       placeholder="จังหวัด"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-light text-gray-500 mb-2 uppercase tracking-wider">
+                    <label className="field-label">
                       รหัสไปรษณีย์ *
                     </label>
                     <input
@@ -567,12 +562,12 @@ export default function CartPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, postalCode: e.target.value })
                       }
-                      className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light"
+                      className="field"
                       placeholder="10110"
                     />
                   </div>
                   <div className="md:col-span-2">
-                    <label className="block text-xs font-light text-gray-500 mb-2 uppercase tracking-wider">
+                    <label className="field-label">
                       หมายเหตุ (ถ้ามี)
                     </label>
                     <textarea
@@ -581,7 +576,7 @@ export default function CartPage() {
                         setFormData({ ...formData, note: e.target.value })
                       }
                       rows={3}
-                      className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light resize-none"
+                      className="field resize-none"
                       placeholder="เช่น ขอใบเสนอราคา/ใบส่งของ/ใบเสร็จ"
                     />
                   </div>
@@ -589,8 +584,8 @@ export default function CartPage() {
               </div>
 
               {/* Payment Slip Upload */}
-              <div id="payment-slip-upload" className="bg-white border border-gray-100 rounded-lg p-6">
-                <h2 className="text-lg font-light text-gray-900 mb-6 uppercase tracking-wider">
+              <div id="payment-slip-upload" className="panel p-6">
+                <h2 className="mb-6 text-lg font-semibold text-green-950">
                   อัพโหลดสลิปการโอนเงิน *
                 </h2>
                 {!paymentSlipPreview ? (
@@ -599,14 +594,14 @@ export default function CartPage() {
                       className={`border-2 border-dashed rounded-lg p-12 text-center transition-colors ${
                         paymentSlipError
                           ? "border-red-500 bg-red-50 hover:bg-red-50"
-                          : "border-gray-200 hover:border-gray-300"
+                          : "border-green-900/20 hover:border-green-800/40"
                       }`}
                     >
                       <Upload className={`w-12 h-12 mx-auto mb-4 ${paymentSlipError ? "text-red-400" : "text-gray-400"}`} />
-                      <p className={`text-sm font-light mb-2 ${paymentSlipError ? "text-red-700" : "text-gray-600"}`}>
+                      <p className={`mb-2 text-sm font-medium ${paymentSlipError ? "text-red-700" : "text-[#3d4d42]"}`}>
                         คลิกเพื่ออัพโหลดสลิปการโอนเงิน
                       </p>
-                      <p className="text-xs font-light text-gray-400">
+                      <p className="text-xs text-[#3d4d42]">
                         รองรับไฟล์ JPG, PNG, WebP, PDF (ขนาดไม่เกิน 5MB)
                       </p>
                     </div>
@@ -658,27 +653,27 @@ export default function CartPage() {
               </div>
 
               {/* Bank Account Information */}
-              <div className="bg-white border border-gray-100 rounded-lg p-6">
-                <h2 className="text-lg font-light text-gray-900 mb-6 uppercase tracking-wider">
+              <div className="panel p-6">
+                <h2 className="mb-6 text-lg font-semibold text-green-950">
                   ข้อมูลบัญชีธนาคาร
                 </h2>
                 <div className="space-y-4">
                   <div className="flex items-center gap-3 mb-4">
                     <Building2 className="w-5 h-5 text-gray-600" />
-                    <h3 className="text-base font-light text-gray-900">
+                    <h3 className="text-base font-semibold text-green-950">
                       ธนาคารกรุงไทย สาขาสุพรรณบุรี
                     </h3>
                   </div>
                   
                   {/* Account 1 */}
-                  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                  <div className="rounded-xl border border-green-900/10 bg-[#f3f6f2] p-4">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1">
-                        <p className="text-sm font-light text-gray-600 mb-1">ชื่อบัญชี</p>
-                        <p className="text-base font-light text-gray-900 mb-3">
+                        <p className="mb-1 text-sm text-[#3d4d42]">ชื่อบัญชี</p>
+                        <p className="mb-3 text-base font-medium text-green-950">
                           เอสพี โปร ซัพพลาย
                         </p>
-                        <p className="text-sm font-light text-gray-600 mb-1">เลขบัญชี</p>
+                        <p className="mb-1 text-sm text-[#3d4d42]">เลขบัญชี</p>
                         <p className="text-lg font-mono font-semibold text-gray-900">
                           7100395089
                         </p>
@@ -686,7 +681,7 @@ export default function CartPage() {
                       <button
                         type="button"
                         onClick={() => copyToClipboard("7100395089", "account1")}
-                        className="flex-shrink-0 px-4 py-2 bg-black text-white text-sm font-light rounded-md hover:bg-gray-800 transition-colors flex items-center gap-2"
+                        className="btn-primary shrink-0 px-4 py-2"
                       >
                         {copiedAccount === "account1" ? (
                           <>
@@ -704,14 +699,14 @@ export default function CartPage() {
                   </div>
 
                   {/* Account 2 */}
-                  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                  <div className="rounded-xl border border-green-900/10 bg-[#f3f6f2] p-4">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1">
-                        <p className="text-sm font-light text-gray-600 mb-1">ชื่อบัญชี</p>
-                        <p className="text-base font-light text-gray-900 mb-3">
+                        <p className="mb-1 text-sm text-[#3d4d42]">ชื่อบัญชี</p>
+                        <p className="mb-3 text-base font-medium text-green-950">
                           ร้าน เอส พี ซัพพลาย
                         </p>
-                        <p className="text-sm font-light text-gray-600 mb-1">เลขบัญชี</p>
+                        <p className="mb-1 text-sm text-[#3d4d42]">เลขบัญชี</p>
                         <p className="text-lg font-mono font-semibold text-gray-900">
                           7100414350
                         </p>
@@ -719,7 +714,7 @@ export default function CartPage() {
                       <button
                         type="button"
                         onClick={() => copyToClipboard("7100414350", "account2")}
-                        className="flex-shrink-0 px-4 py-2 bg-black text-white text-sm font-light rounded-md hover:bg-gray-800 transition-colors flex items-center gap-2"
+                        className="btn-primary shrink-0 px-4 py-2"
                       >
                         {copiedAccount === "account2" ? (
                           <>
@@ -741,16 +736,16 @@ export default function CartPage() {
 
             {/* Right Column - Order Summary */}
             <div className="lg:col-span-1">
-              <div className="bg-white border border-gray-100 rounded-lg p-6 sticky top-24">
-                <h2 className="text-lg font-light text-gray-900 mb-6 uppercase tracking-wider">
+              <div className="panel sticky top-32 p-6">
+                <h2 className="mb-6 text-lg font-semibold text-green-950">
                   สรุปการสั่งซื้อ
                 </h2>
                 <div className="space-y-4 mb-6">
-                  <div className="flex justify-between text-sm font-light text-gray-600">
+                  <div className="flex justify-between text-sm text-[#3d4d42]">
                     <span>ยอดรวมสินค้า</span>
                     <span>{formatPrice(subtotal)}</span>
                   </div>
-                  <div className="flex justify-between text-sm font-light text-gray-600">
+                  <div className="flex justify-between text-sm text-[#3d4d42]">
                     <span>ค่าจัดส่ง</span>
                     <span>
                       {shippingFee === 0 ? (
@@ -761,7 +756,7 @@ export default function CartPage() {
                     </span>
                   </div>
                   <div className="border-t border-gray-100 pt-4">
-                    <div className="flex justify-between text-base font-light text-gray-900">
+                    <div className="flex justify-between text-base font-semibold text-green-950">
                       <span>ยอดรวมทั้งสิ้น</span>
                       <span className="text-lg">{formatPrice(total)}</span>
                     </div>
@@ -770,7 +765,7 @@ export default function CartPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex w-full items-center justify-center gap-2 rounded-md bg-green-700 px-6 py-4 text-sm font-medium text-white transition-colors hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-gray-400"
+                  className="btn-primary w-full"
                 >
                   {isSubmitting ? (
                     <>
@@ -784,7 +779,7 @@ export default function CartPage() {
                     </>
                   )}
                 </button>
-                <p className="text-xs font-light text-gray-400 text-center mt-4">
+                <p className="mt-4 text-center text-xs text-[#3d4d42]">
                   การสั่งซื้อของคุณจะได้รับการยืนยันหลังจากตรวจสอบสลิปการโอนเงินแล้ว
                 </p>
               </div>

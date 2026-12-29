@@ -85,13 +85,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const relatedProducts = await getRelatedProducts(product.id, product.categoryId);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       <ProductStructuredData product={product} />
       <Header />
       <RightNavbar />
 
-      <nav aria-label="breadcrumb" className="border-b border-gray-100 bg-gray-50">
-        <ol className="container-custom flex flex-wrap items-center gap-2 py-4 text-sm font-light text-gray-600">
+      <nav aria-label="breadcrumb" className="border-b border-green-900/10 bg-white">
+        <ol className="container-custom flex flex-wrap items-center gap-2 py-4 text-sm text-[#3d4d42]">
           <li>
             <Link href="/" className="hover:text-black transition-colors">
               หน้าแรก

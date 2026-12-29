@@ -4,9 +4,10 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingCart, ArrowLeft, Check, Shield, RotateCcw } from "lucide-react";
+import { ShoppingCart, ArrowLeft, Check } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
-import { categoryPath, productPath } from "@/lib/paths";
+import { categoryPath } from "@/lib/paths";
+import ProductCard from "@/components/ProductCard";
 
 interface ProductCategory {
   id: string;
@@ -64,19 +65,18 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
     .slice(0, 3);
 
   return (
-    <div className="container-custom py-12">
+    <div className="container-custom py-8 pb-36 md:py-10 md:pb-12">
       <Link
         href="/products"
-        className="inline-flex items-center gap-2 text-sm font-light text-gray-600 hover:text-black transition-colors mb-8"
+        className="focus-ring mb-6 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-green-900 hover:text-green-800"
       >
-        <ArrowLeft className="w-4 h-4" />
+        <ArrowLeft className="h-4 w-4" />
         กลับไปยังสินค้าทั้งหมด
       </Link>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-        {/* Product Image */}
+      <div className="mb-12 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
         <div className="w-full">
-          <div className="relative w-full aspect-square bg-gray-50 rounded-lg overflow-hidden">
+          <div className="panel relative aspect-[4/3] w-full overflow-hidden md:aspect-square">
             <Image
               src={productImages[activeImageIndex]}
               alt={activeImageIndex === 0 ? product.name : `${product.name} - รูปที่ ${activeImageIndex + 1}`}
@@ -84,10 +84,10 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
               height={1200}
               sizes="(max-width: 1024px) 100vw, 50vw"
               priority
-              className="h-full w-full object-contain p-4"
+              className="h-full w-full object-contain p-5"
             />
             {product.tag && (
-              <div className="absolute top-4 right-4 bg-white px-3 py-1.5 rounded text-xs font-medium text-gray-700 border border-gray-200">
+              <div className="absolute top-4 right-4 rounded-full bg-green-700 px-3 py-1 text-xs font-semibold text-white">
                 {product.tag}
               </div>
             )}
@@ -100,14 +100,12 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                   key={`${src}-${idx}`}
                   type="button"
                   onClick={() => setActiveImageIndex(idx)}
-                  className={`shrink-0 rounded-lg overflow-hidden border ${
-                    idx === activeImageIndex
-                      ? "border-green-800"
-                      : "border-gray-200 hover:border-gray-300"
-                  } bg-gray-50`}
+                  className={`focus-ring shrink-0 overflow-hidden rounded-xl border bg-white ${
+                    idx === activeImageIndex ? "border-green-800" : "border-green-900/10 hover:border-green-800/40"
+                  }`}
                   aria-label={`เลือกภาพที่ ${idx + 1}`}
                 >
-                  <div className="relative w-20 h-20">
+                  <div className="relative h-20 w-20">
                     <Image
                       src={src}
                       alt={`${product.name} - รูปที่ ${idx + 1}`}
@@ -115,7 +113,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                       height={160}
                       sizes="80px"
                       loading="lazy"
-                      className="w-full h-full object-cover"
+                      className="h-full w-full object-contain p-1"
                     />
                   </div>
                 </button>
@@ -124,147 +122,116 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
           )}
         </div>
 
-        {/* Product Info */}
-        <div className="space-y-6">
-          <div>
-            <h1 className="mb-3 text-2xl font-semibold tracking-tight text-gray-900 md:text-4xl">
-              {product.name}
-            </h1>
+        <div className="panel p-5 md:p-7">
+          <h1 className="text-balance text-2xl font-bold tracking-tight text-green-950 md:text-3xl">
+            {product.name}
+          </h1>
 
-            {category && (
-              <div className="mb-4">
-                <Link
-                  href={categoryPath(category)}
-                  className="text-sm font-light text-gray-500 hover:text-black transition-colors"
-                >
-                  หมวดหมู่: {category.name}
-                </Link>
-              </div>
-            )}
+          {category && (
+            <Link
+              href={categoryPath(category)}
+              className="focus-ring mt-3 inline-flex rounded-sm text-sm font-medium text-green-800 hover:underline"
+            >
+              หมวดหมู่: {category.name}
+            </Link>
+          )}
 
-            <p className="text-3xl font-bold tracking-tight text-green-900 md:text-4xl">
-              {formatPrice(product.price)}
-            </p>
-          </div>
+          <p className="mt-4 text-3xl font-bold tracking-tight text-green-900 md:text-4xl">
+            {formatPrice(product.price)}
+          </p>
 
-          <div className="relative flex gap-3">
+          <div className="relative mt-6 hidden gap-3 md:flex">
             <button
               type="button"
               onClick={handleAddToCart}
               disabled={isAddingToCart}
-              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-md bg-green-700 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn-primary min-h-12 flex-1"
             >
               <ShoppingCart className="h-5 w-5" />
               {isAddingToCart ? "กำลังเพิ่ม..." : "เพิ่มลงตะกร้า"}
             </button>
-            <button
-              type="button"
-              onClick={handleBuyNow}
-              className="flex min-h-12 flex-1 items-center justify-center rounded-md border border-green-700 bg-white px-4 py-3 text-sm font-semibold text-green-800 transition-colors hover:bg-green-50"
-            >
+            <button type="button" onClick={handleBuyNow} className="btn-secondary min-h-12 flex-1">
               ซื้อเลย
             </button>
 
             {showAddedMessage && (
-              <div className="absolute -top-12 left-0 right-0 flex items-center justify-center gap-2 rounded-md bg-green-700 px-4 py-2 text-sm text-white">
+              <div className="absolute -top-12 left-0 right-0 flex items-center justify-center gap-2 rounded-xl bg-green-800 px-4 py-2 text-sm text-white">
                 <Check className="h-4 w-4" />
                 เพิ่มสินค้าลงตะกร้าเรียบร้อยแล้ว
               </div>
             )}
           </div>
 
-          <div className="border-t border-gray-100 pt-6">
-            <h2 className="mb-3 text-base font-semibold text-gray-900">
-              คำอธิบายสินค้า
-            </h2>
-            <p className="whitespace-pre-line text-sm leading-relaxed text-gray-700">
+          <div className="mt-6 border-t border-green-900/10 pt-6">
+            <h2 className="mb-3 text-base font-semibold text-green-950">คำอธิบายสินค้า</h2>
+            <p className="whitespace-pre-line text-sm leading-relaxed text-[#3d4d42]">
               {product.description || `${product.name} เป็นสินค้าคุณภาพสูงที่ออกแบบมาเพื่อตอบสนองความต้องการของคุณ ด้วยคุณสมบัติที่โดดเด่นและราคาที่เหมาะสม ทำให้เป็นตัวเลือกที่ดีสำหรับการใช้งานในชีวิตประจำวัน`}
             </p>
           </div>
 
-          <div className="border-t border-gray-100 pt-6">
-            <h2 className="mb-4 text-base font-semibold text-gray-900">
-              คุณสมบัติ
-            </h2>
+          <div className="mt-6 border-t border-green-900/10 pt-6">
+            <h2 className="mb-4 text-base font-semibold text-green-950">คุณสมบัติ</h2>
             <ul className="space-y-2">
-              {[
-                "คุณภาพสูง ใช้งานได้นาน",
-                "ออกแบบทันสมัย สวยงาม",
-                "ใช้งานง่าย สะดวก",
-                "รับประกันคุณภาพ",
-              ].map((feature) => (
-                <li key={feature} className="flex items-center gap-2 text-sm text-gray-700">
-                  <Check className="h-4 w-4 shrink-0 text-green-700" />
-                  {feature}
-                </li>
-              ))}
+              {["คุณภาพสูง ใช้งานได้นาน", "ออกแบบทันสมัย สวยงาม", "ใช้งานง่าย สะดวก", "รับประกันคุณภาพ"].map(
+                (feature) => (
+                  <li key={feature} className="flex items-center gap-2 text-sm text-[#3d4d42]">
+                    <Check className="h-4 w-4 shrink-0 text-green-700" />
+                    {feature}
+                  </li>
+                )
+              )}
             </ul>
           </div>
 
-          {/* Additional Info */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 border-t border-gray-100">
-            <div className="flex items-start gap-3">
-              <Shield className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
-              <div>
-                <div className="text-xs font-light text-gray-900 mb-1 uppercase tracking-wider">
-                  รับประกัน
-                </div>
-                <div className="text-xs font-light text-gray-500">6 เดือน</div>
-              </div>
+          <div className="mt-6 grid grid-cols-2 gap-3 border-t border-green-900/10 pt-6">
+            <div className="rounded-xl bg-[#f3f6f2] p-3">
+              <p className="text-sm font-semibold text-green-950">รับประกัน</p>
+              <p className="mt-1 text-sm text-[#3d4d42]">6 เดือน</p>
             </div>
-            <div className="flex items-start gap-3">
-              <RotateCcw className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
-              <div>
-                <div className="text-xs font-light text-gray-900 mb-1 uppercase tracking-wider">
-                  คืนสินค้า
-                </div>
-                <div className="text-xs font-light text-gray-500">ภายใน 30 วัน</div>
-              </div>
+            <div className="rounded-xl bg-[#f3f6f2] p-3">
+              <p className="text-sm font-semibold text-green-950">คืนสินค้า</p>
+              <p className="mt-1 text-sm text-[#3d4d42]">ภายใน 30 วัน</p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section className="border-t border-gray-100 pt-12">
-          <h2 className="text-2xl font-light text-gray-900 mb-8 tracking-tight">
-            สินค้าที่เกี่ยวข้อง
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <section className="border-t border-green-900/10 pt-10">
+          <h2 className="section-heading mb-6">สินค้าที่เกี่ยวข้อง</h2>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
             {relatedProducts.map((relatedProduct) => (
-              <div
+              <ProductCard
                 key={relatedProduct.id}
-                className="bg-white rounded-lg overflow-hidden hover:shadow-md transition-shadow group border border-gray-100"
-              >
-                <Link href={productPath(relatedProduct)}>
-                  <div className="w-full h-48 bg-gray-50 cursor-pointer p-6">
-                    <Image
-                      src={relatedProduct.image}
-                      alt={relatedProduct.name}
-                      width={512}
-                      height={256}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      loading="lazy"
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                </Link>
-                <div className="p-5 flex flex-col justify-between min-h-[100px]">
-                  <Link href={productPath(relatedProduct)}>
-                    <h3 className="text-base font-medium text-gray-900 mb-3 hover:text-gray-700 transition-colors cursor-pointer line-clamp-2">
-                      {relatedProduct.name}
-                    </h3>
-                  </Link>
-                  <div className="text-xl font-semibold text-gray-900 mt-auto">
-                    {formatPrice(relatedProduct.price)}
-                  </div>
-                </div>
-              </div>
+                product={{
+                  id: relatedProduct.id,
+                  name: relatedProduct.name,
+                  slug: relatedProduct.slug,
+                  price: relatedProduct.price,
+                  image: relatedProduct.image,
+                  tag: relatedProduct.tag,
+                  category: relatedProduct.category,
+                }}
+                dense
+              />
             ))}
           </div>
         </section>
       )}
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-green-900/10 bg-white p-3 md:hidden">
+        <div className="container-custom">
+          <p className="mb-2 text-lg font-bold text-green-900">{formatPrice(product.price)}</p>
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" onClick={handleAddToCart} className="btn-primary">
+              เพิ่มลงตะกร้า
+            </button>
+            <button type="button" onClick={handleBuyNow} className="btn-secondary">
+              ซื้อเลย
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

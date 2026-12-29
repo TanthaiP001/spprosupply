@@ -18,7 +18,7 @@ export default memo(function BannerHighlight({
   return (
     <Link
       href={link}
-      className="focus-ring group relative mb-6 block h-44 w-full overflow-hidden rounded-lg transition-shadow hover:shadow-lg md:h-52"
+      className="focus-ring group relative mb-6 block h-44 w-full overflow-hidden rounded-2xl border border-green-900/10 transition-shadow hover:shadow-lg md:h-56"
     >
       <div className="relative h-full w-full">
         <Image

@@ -8,7 +8,8 @@ import Header from "@/components/Header";
 const Footer = dynamic(() => import("@/components/Footer"));
 import RightNavbar from "@/components/RightNavbar";
 import { useAuth } from "@/contexts/AuthContext";
-import { User, Lock, Mail, Phone, ArrowLeft } from "lucide-react";
+import { Lock, Mail, Phone } from "lucide-react";
+import PageIntro from "@/components/PageIntro";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -70,42 +71,30 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       <Header />
       <RightNavbar />
 
       {/* Banner */}
-      <div className="border-b border-gray-100 bg-gray-50">
-        <div className="container-custom py-8">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-light text-gray-600 hover:text-black transition-colors mb-4"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            กลับหน้าหลัก
-          </Link>
-          <h1 className="text-3xl md:text-4xl font-light text-gray-900 tracking-tight">
-            สมัครสมาชิก
-          </h1>
-        </div>
-      </div>
+      <PageIntro title="สมัครสมาชิก" description="สมัครเพื่อบันทึกข้อมูลติดต่อและติดตามคำสั่งซื้อได้สะดวกขึ้น" />
 
       <div className="container-custom py-12">
         <div className="max-w-md mx-auto">
-          <div className="bg-white border border-gray-100 rounded-lg p-8">
+          <div className="panel p-8">
             <form onSubmit={handleSubmit} className="space-y-5">
               {error && (
-                <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded text-sm font-light">
+                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                   {error}
                 </div>
               )}
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                  <label htmlFor="register-first-name" className="field-label">
                     ชื่อ
                   </label>
                   <input
+                    id="register-first-name"
                     type="text"
                     required
                     value={formData.firstName}
@@ -113,14 +102,15 @@ export default function RegisterPage() {
                       setFormData({ ...formData, firstName: e.target.value })
                     }
                     placeholder="ชื่อ"
-                    className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light bg-white"
+                    className="field"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                  <label htmlFor="register-last-name" className="field-label">
                     นามสกุล
                   </label>
                   <input
+                    id="register-last-name"
                     type="text"
                     required
                     value={formData.lastName}
@@ -128,18 +118,19 @@ export default function RegisterPage() {
                       setFormData({ ...formData, lastName: e.target.value })
                     }
                     placeholder="นามสกุล"
-                    className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light bg-white"
+                    className="field"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                <label htmlFor="register-email" className="field-label">
                   อีเมล
                 </label>
                 <div className="relative">
                   <Mail className="absolute left-3.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <input
+                    id="register-email"
                     type="email"
                     required
                     value={formData.email}
@@ -147,18 +138,19 @@ export default function RegisterPage() {
                       setFormData({ ...formData, email: e.target.value })
                     }
                     placeholder="email@example.com"
-                    className="w-full pl-10 pr-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light bg-white"
+                    className="field pl-10"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                <label htmlFor="register-phone" className="field-label">
                   เบอร์โทรศัพท์
                 </label>
                 <div className="relative">
                   <Phone className="absolute left-3.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <input
+                    id="register-phone"
                     type="tel"
                     required
                     value={formData.phone}
@@ -166,18 +158,19 @@ export default function RegisterPage() {
                       setFormData({ ...formData, phone: e.target.value })
                     }
                     placeholder="081-234-5678"
-                    className="w-full pl-10 pr-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light bg-white"
+                    className="field pl-10"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                <label htmlFor="register-password" className="field-label">
                   รหัสผ่าน
                 </label>
                 <div className="relative">
                   <Lock className="absolute left-3.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <input
+                    id="register-password"
                     type="password"
                     required
                     value={formData.password}
@@ -185,18 +178,19 @@ export default function RegisterPage() {
                       setFormData({ ...formData, password: e.target.value })
                     }
                     placeholder="อย่างน้อย 6 ตัวอักษร"
-                    className="w-full pl-10 pr-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light bg-white"
+                    className="field pl-10"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                <label htmlFor="register-confirm-password" className="field-label">
                   ยืนยันรหัสผ่าน
                 </label>
                 <div className="relative">
                   <Lock className="absolute left-3.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <input
+                    id="register-confirm-password"
                     type="password"
                     required
                     value={formData.confirmPassword}
@@ -204,7 +198,7 @@ export default function RegisterPage() {
                       setFormData({ ...formData, confirmPassword: e.target.value })
                     }
                     placeholder="ยืนยันรหัสผ่าน"
-                    className="w-full pl-10 pr-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light bg-white"
+                    className="field pl-10"
                   />
                 </div>
               </div>
@@ -212,19 +206,16 @@ export default function RegisterPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-black text-white py-3 px-4 hover:bg-gray-900 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors text-sm font-light border border-black"
+                className="btn-primary w-full disabled:cursor-not-allowed disabled:bg-gray-400"
               >
                 {isLoading ? "กำลังสมัครสมาชิก..." : "สมัครสมาชิก"}
               </button>
 
               <div className="text-center pt-4 border-t border-gray-100">
-                <p className="text-sm font-light text-gray-500 mb-4">
+                <p className="mb-4 text-sm text-[#3d4d42]">
                   มีบัญชีอยู่แล้ว?
                 </p>
-                <Link
-                  href="/login"
-                  className="inline-block w-full bg-white text-gray-900 py-3 px-4 hover:bg-gray-50 transition-colors text-sm font-light border border-gray-200 text-center"
-                >
+                <Link href="/login" className="btn-secondary w-full">
                   เข้าสู่ระบบ
                 </Link>
               </div>

@@ -7,37 +7,18 @@ import RightNavbar from "@/components/RightNavbar";
 import { contactInfo } from "@/data/mockData";
 import { MapPin, Phone, Mail, Clock, Printer, Globe, MessageCircle } from "lucide-react";
 import Image from "next/image";
+import PageIntro from "@/components/PageIntro";
 
 export default function ContactUsPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       <Header />
       <RightNavbar />
       
-      {/* Banner Section */}
-      <div className="relative w-full h-64 md:h-80 overflow-hidden bg-gray-200">
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: "url(/banner/banner-header.png)",
-          }}
-        >
-          <div className="absolute inset-0 bg-black/50"></div>
-        </div>
-        <div className="relative z-10 container-custom h-full flex items-center">
-          <div className="text-white">
-            <h1 className="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg">
-              ติดต่อเรา
-            </h1>
-            <p className="text-xl md:text-2xl drop-shadow-md mb-2">
-              ร้านเอสพีโปรซัพพลาย
-            </p>
-            <p className="text-lg md:text-xl drop-shadow-md">
-              เรายินดีให้บริการและตอบคำถามของคุณ
-            </p>
-          </div>
-        </div>
-      </div>
+      <PageIntro
+        title="ติดต่อเรา"
+        description="ร้านเอสพีโปรซัพพลาย ยินดีให้บริการและตอบคำถามเรื่องสินค้าและการสั่งซื้อ"
+      />
 
       {/* Google Map Section */}
       {contactInfo.mapEmbedUrl && (
@@ -58,7 +39,7 @@ export default function ContactUsPage() {
       {/* Promotional Map Image Section */}
       <div className="container-custom py-8">
         <div className="max-w-4xl mx-auto">
-          <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+          <div className="panel overflow-hidden">
             <div className="relative w-full aspect-[3/4] md:aspect-[2/3]">
               <Image
                 src="/uploads/contactme.jpg"
@@ -81,10 +62,10 @@ export default function ContactUsPage() {
           {/* Contact Information Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
             {/* Address */}
-            <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+            <div className="panel p-6">
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
-                  <MapPin className="w-6 h-6 text-gray-700" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-50">
+                  <MapPin className="h-6 w-6 text-green-800" />
                 </div>
                 <div>
                   <h2 className="text-lg font-semibold text-gray-900 mb-2">
@@ -98,10 +79,10 @@ export default function ContactUsPage() {
             </div>
 
             {/* Phone */}
-            <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+            <div className="panel p-6">
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
-                  <Phone className="w-6 h-6 text-gray-700" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-50">
+                  <Phone className="h-6 w-6 text-green-800" />
                 </div>
                 <div>
                   <h2 className="text-lg font-semibold text-gray-900 mb-2">
@@ -112,7 +93,7 @@ export default function ContactUsPage() {
                       <a
                         key={index}
                         href={`tel:${phone.replace(/-/g, "").replace(/\s/g, "")}`}
-                        className="block text-gray-600 hover:text-black transition-colors"
+                        className="block text-gray-600 hover:text-green-800 transition-colors"
                       >
                         {phone}
                       </a>
@@ -124,10 +105,10 @@ export default function ContactUsPage() {
 
             {/* Fax */}
             {contactInfo.fax && (
-              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+              <div className="panel p-6">
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
-                    <Printer className="w-6 h-6 text-gray-700" />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-50">
+                    <Printer className="h-6 w-6 text-green-800" />
                   </div>
                   <div>
                     <h2 className="text-lg font-semibold text-gray-900 mb-2">
@@ -142,10 +123,10 @@ export default function ContactUsPage() {
             )}
 
             {/* Email */}
-            <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+            <div className="panel p-6">
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
-                  <Mail className="w-6 h-6 text-gray-700" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-50">
+                  <Mail className="h-6 w-6 text-green-800" />
                 </div>
                 <div>
                   <h2 className="text-lg font-semibold text-gray-900 mb-2">
@@ -156,7 +137,7 @@ export default function ContactUsPage() {
                       <a
                         key={index}
                         href={`mailto:${email.trim()}`}
-                        className="block text-gray-600 hover:text-black transition-colors"
+                        className="block text-gray-600 hover:text-green-800 transition-colors"
                       >
                         {email.trim()}
                       </a>
@@ -168,10 +149,10 @@ export default function ContactUsPage() {
 
             {/* Website */}
             {contactInfo.website && (
-              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+              <div className="panel p-6">
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
-                    <Globe className="w-6 h-6 text-gray-700" />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-50">
+                    <Globe className="h-6 w-6 text-green-800" />
                   </div>
                   <div>
                     <h2 className="text-lg font-semibold text-gray-900 mb-2">
@@ -181,7 +162,7 @@ export default function ContactUsPage() {
                       href={contactInfo.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-gray-600 hover:text-black transition-colors break-all"
+                      className="text-gray-600 hover:text-green-800 transition-colors break-all"
                     >
                       {contactInfo.website}
                     </a>
@@ -192,10 +173,10 @@ export default function ContactUsPage() {
 
             {/* Line ID */}
             {contactInfo.lineId && (
-              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+              <div className="panel p-6">
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
-                    <MessageCircle className="w-6 h-6 text-gray-700" />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-50">
+                    <MessageCircle className="h-6 w-6 text-green-800" />
                   </div>
                   <div>
                     <h2 className="text-lg font-semibold text-gray-900 mb-2">
@@ -205,7 +186,7 @@ export default function ContactUsPage() {
                       href={`https://line.me/ti/p/~${contactInfo.lineId}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-gray-600 hover:text-black transition-colors"
+                      className="text-gray-600 hover:text-green-800 transition-colors"
                     >
                       {contactInfo.lineId}
                     </a>
@@ -215,10 +196,10 @@ export default function ContactUsPage() {
             )}
 
             {/* Business Hours */}
-            <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+            <div className="panel p-6">
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
-                  <Clock className="w-6 h-6 text-gray-700" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-50">
+                  <Clock className="h-6 w-6 text-green-800" />
                 </div>
                 <div>
                   <h2 className="text-lg font-semibold text-gray-900 mb-2">
@@ -236,7 +217,7 @@ export default function ContactUsPage() {
 
           {/* Additional Information */}
           {contactInfo.additionalInfo && (
-            <div className="bg-gray-50 rounded-lg p-6 border border-gray-200 mb-12">
+            <div className="panel p-6 mb-12">
               <h2 className="text-lg font-semibold text-gray-900 mb-3">
                 ข้อมูลเพิ่มเติม
               </h2>
@@ -285,7 +266,7 @@ export default function ContactUsPage() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-gray-200 hover:text-black transition-colors"
+                      className="focus-ring flex h-11 w-11 items-center justify-center rounded-full bg-green-50 text-green-900 hover:bg-green-100"
                       aria-label={social.name}
                     >
                       {renderIcon()}

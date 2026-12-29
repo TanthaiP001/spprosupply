@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, Search, ShoppingCart, User, X } from "lucide-react";
+import { Menu, Phone, Search, ShoppingCart, User, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCart } from "@/contexts/CartContext";
 
@@ -36,71 +36,91 @@ export default function Header() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-green-900/20 bg-gradient-to-r from-green-800 via-green-700 to-green-800 shadow-md">
+    <header className="sticky top-0 z-50 w-full bg-[#14532d] text-white shadow-[0_8px_24px_-18px_rgba(20,83,45,0.9)]">
+      <div className="border-b border-white/10 bg-[#0f3f24]">
+        <div className="container-custom flex min-h-9 items-center justify-between gap-3 text-xs text-white/90">
+          <a href="tel:0810116699" className="focus-ring inline-flex min-h-9 items-center gap-1.5 rounded-sm hover:text-white">
+            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+            081-011-6699
+          </a>
+          <p className="hidden sm:block">จันทร์–ศุกร์ 09:00–18:00 น.</p>
+          <a
+            href="https://line.me/ti/p/~chana2710"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="focus-ring inline-flex min-h-9 items-center rounded-sm hover:text-white"
+          >
+            LINE chana2710
+          </a>
+        </div>
+      </div>
+
       <div className="container-custom">
-        <div className="flex h-16 items-center justify-between md:h-20">
-          <Link href="/" className="focus-ring group flex items-center space-x-3 rounded-md">
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-lg bg-white p-0">
+        <div className="flex h-16 items-center justify-between gap-4">
+          <Link href="/" className="focus-ring flex items-center gap-3 rounded-md">
+            <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl bg-white">
               <Image
                 src="/logo/logo.png"
-                alt="SP Pro Supply"
+                alt=""
                 width={55}
                 height={55}
-                className="hover-scale object-contain"
+                className="object-contain"
                 priority
               />
-            </div>
-            <div className="whitespace-nowrap text-base font-bold text-white drop-shadow-sm sm:text-xl md:text-2xl">
+            </span>
+            <span className="whitespace-nowrap text-base font-bold tracking-tight sm:text-lg">
               SP Pro Supply
-            </div>
+            </span>
           </Link>
 
-          <nav className="hidden items-center space-x-6 md:flex" aria-label="เมนูหลัก">
-            {menuItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
-                className="focus-ring group relative rounded-sm text-sm font-medium text-white/90 transition-colors hover:text-white"
-              >
-                {item.label}
-                <span className="absolute bottom-0 left-0 h-0.5 w-full origin-left scale-x-0 bg-white transition-transform duration-200 group-hover:scale-x-100 motion-reduce:transition-none" />
-              </Link>
-            ))}
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="เมนูหลัก">
+            {menuItems.map((item) => {
+              const current = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={current ? "page" : undefined}
+                  className={`focus-ring rounded-full px-3 py-2 text-sm font-medium transition-colors ${
+                    current ? "bg-white text-green-950" : "text-white/90 hover:bg-white/10 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
-          <div className="flex items-center space-x-1 sm:space-x-3">
+          <div className="flex items-center gap-1">
             <Link
               href="/products#product-search"
-              className="focus-ring flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 text-white/90 transition-colors hover:text-white"
+              className="focus-ring flex min-h-11 min-w-11 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-white"
               aria-label="ค้นหาสินค้า"
             >
               <Search className="h-5 w-5" />
             </Link>
             <Link
               href="/cart"
-              className="focus-ring relative flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 text-white/90 transition-colors hover:text-white"
+              className="focus-ring relative flex min-h-11 min-w-11 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-white"
               aria-label={cartItemCount > 0 ? `ตะกร้าสินค้า ${cartItemCount} รายการ` : "ตะกร้าสินค้า"}
             >
               <ShoppingCart className="h-5 w-5" />
               {cartItemCount > 0 && (
-                <span className="absolute top-0 right-0 flex h-5 w-5 items-center justify-center rounded-full bg-white text-xs font-bold text-green-800 shadow-lg">
+                <span className="absolute top-1 right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-xs font-bold text-green-900">
                   {cartItemCount > 9 ? "9+" : cartItemCount}
                 </span>
               )}
             </Link>
             <Link
               href={isAuthenticated ? "/profile" : "/login"}
-              className="focus-ring flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 text-white/90 transition-colors hover:text-white"
+              className="focus-ring flex min-h-11 min-w-11 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-white"
               aria-label={isAuthenticated ? "โปรไฟล์" : "เข้าสู่ระบบ"}
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 shadow-md transition-colors hover:bg-white/30">
-                <User className="h-4 w-4 text-white" />
-              </div>
+              <User className="h-5 w-5" />
             </Link>
             <button
               type="button"
-              className="focus-ring flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 text-white md:hidden"
+              className="focus-ring flex min-h-11 min-w-11 items-center justify-center rounded-full text-white lg:hidden"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "ปิดเมนู" : "เปิดเมนู"}
@@ -112,20 +132,25 @@ export default function Header() {
         </div>
 
         {menuOpen && (
-          <nav id="mobile-menu" aria-label="เมนูมือถือ" className="border-t border-white/15 py-3 md:hidden">
-            <ul className="flex flex-col">
-              {menuItems.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={pathname === item.href ? "page" : undefined}
-                    className="focus-ring flex min-h-11 items-center rounded-md px-2 text-base font-medium text-white"
-                    onClick={closeMenu}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+          <nav id="mobile-menu" aria-label="เมนูมือถือ" className="border-t border-white/10 py-3 lg:hidden">
+            <ul className="flex flex-col gap-1">
+              {menuItems.map((item) => {
+                const current = pathname === item.href;
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={current ? "page" : undefined}
+                      className={`focus-ring flex min-h-11 items-center rounded-xl px-3 text-base font-medium ${
+                        current ? "bg-white text-green-950" : "text-white"
+                      }`}
+                      onClick={closeMenu}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
         )}

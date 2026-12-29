@@ -47,8 +47,8 @@ export default function Sidebar({ selectedCategory: externalSelectedCategory, on
   );
 
   return (
-    <aside className="w-full md:w-64 md:border-r md:border-gray-200 md:bg-gradient-to-b md:from-white md:to-gray-50/40 md:p-8">
-      <h2 className="mb-3 text-sm font-semibold tracking-wide text-green-800 md:mb-6">
+    <aside className="panel w-full p-4 md:w-64 md:p-5">
+      <h2 className="mb-3 text-sm font-semibold text-green-900 md:mb-4">
         หมวดหมู่
       </h2>
 

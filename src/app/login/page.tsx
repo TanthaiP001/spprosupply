@@ -8,7 +8,8 @@ import Header from "@/components/Header";
 const Footer = dynamic(() => import("@/components/Footer"));
 import RightNavbar from "@/components/RightNavbar";
 import { useAuth } from "@/contexts/AuthContext";
-import { User, Lock, ArrowLeft } from "lucide-react";
+import { User, Lock } from "lucide-react";
+import PageIntro from "@/components/PageIntro";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -55,38 +56,25 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       <Header />
       <RightNavbar />
 
       {/* Banner */}
-      <div className="border-b border-gray-100 bg-gray-50">
-        <div className="container-custom py-8">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-light text-gray-600 hover:text-black transition-colors mb-4"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            กลับหน้าหลัก
-          </Link>
-          <h1 className="text-3xl md:text-4xl font-light text-gray-900 tracking-tight">
-            เข้าสู่ระบบ
-          </h1>
-        </div>
-      </div>
+      <PageIntro title="เข้าสู่ระบบ" description="เข้าสู่ระบบเพื่อดูโปรไฟล์และประวัติการสั่งซื้อ" />
 
       <div className="container-custom py-12">
         <div className="max-w-md mx-auto">
-          <div className="bg-white border border-gray-100 rounded-lg p-8">
+          <div className="panel p-8">
             <form onSubmit={handleSubmit} className="space-y-6">
               {error && (
-                <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded text-sm font-light">
+                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                   {error}
                 </div>
               )}
 
               <div>
-                <label htmlFor="login-email" className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                <label htmlFor="login-email" className="field-label">
                   ชื่อผู้ใช้/อีเมล
                 </label>
                 <div className="relative">
@@ -98,13 +86,13 @@ export default function LoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="กรอกชื่อผู้ใช้หรืออีเมล"
-                    className="w-full pl-10 pr-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light bg-white"
+                    className="field pl-10"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="login-password" className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                <label htmlFor="login-password" className="field-label">
                   รหัสผ่าน
                 </label>
                 <div className="relative">
@@ -116,7 +104,7 @@ export default function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="กรอกรหัสผ่าน"
-                    className="w-full pl-10 pr-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light bg-white"
+                    className="field pl-10"
                   />
                 </div>
               </div>
@@ -124,19 +112,16 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full rounded-md bg-green-700 py-3 px-4 text-sm font-medium text-white transition-colors hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-gray-400"
+                className="btn-primary w-full"
               >
                 {isLoading ? "กำลังเข้าสู่ระบบ..." : "เข้าสู่ระบบ"}
               </button>
 
               <div className="text-center pt-4 border-t border-gray-100">
-                <p className="text-sm font-light text-gray-500 mb-4">
+                <p className="mb-4 text-sm text-[#3d4d42]">
                   ยังไม่มีบัญชี?
                 </p>
-                <Link
-                  href="/register"
-                  className="inline-block w-full bg-white text-gray-900 py-3 px-4 hover:bg-gray-50 transition-colors text-sm font-light border border-gray-200 text-center"
-                >
+                <Link href="/register" className="btn-secondary w-full">
                   สมัครสมาชิก
                 </Link>
               </div>

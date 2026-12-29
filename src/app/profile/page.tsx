@@ -5,10 +5,11 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import Header from "@/components/Header";
+import PageIntro from "@/components/PageIntro";
 const Footer = dynamic(() => import("@/components/Footer"));
 import RightNavbar from "@/components/RightNavbar";
 import { useAuth } from "@/contexts/AuthContext";
-import { User, Mail, Phone, MapPin, LogOut, Save, ArrowLeft, Shield } from "lucide-react";
+import { User, Mail, Phone, LogOut, Save, Shield } from "lucide-react";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -70,38 +71,25 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       <Header />
       <RightNavbar />
 
       {/* Banner */}
-      <div className="border-b border-gray-100 bg-gray-50">
-        <div className="container-custom py-8">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-light text-gray-600 hover:text-black transition-colors mb-4"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            กลับหน้าหลัก
-          </Link>
-          <h1 className="text-3xl md:text-4xl font-light text-gray-900 tracking-tight">
-            โปรไฟล์
-          </h1>
-        </div>
-      </div>
+      <PageIntro title="โปรไฟล์" description="ดูและแก้ไขข้อมูลติดต่อที่ใช้ตอนสั่งซื้อ" />
 
       <div className="container-custom py-12">
         <div className="max-w-2xl mx-auto">
           {/* Profile Header */}
-          <div className="bg-white border border-gray-100 rounded-lg p-8 mb-6">
-            <div className="flex items-center justify-between mb-6">
+          <div className="panel mb-6 p-6 md:p-8">
+            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
                 <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center">
                   <User className="w-8 h-8 text-gray-400" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="text-xl font-light text-gray-900">
+                    <h2 className="text-xl font-semibold text-green-950">
                       {user.firstName} {user.lastName}
                     </h2>
                     {isAdmin && (
@@ -110,14 +98,14 @@ export default function ProfilePage() {
                       </span>
                     )}
                   </div>
-                  <p className="text-sm font-light text-gray-500">{user.email}</p>
+                  <p className="text-sm text-[#3d4d42]">{user.email}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 {isAdmin && (
                   <Link
                     href="/admin"
-                    className="flex items-center gap-2 px-4 py-2 text-sm font-light text-white bg-black hover:bg-gray-900 transition-colors border border-black"
+                    className="btn-primary"
                   >
                     <Shield className="w-4 h-4" />
                     Admin Panel
@@ -125,7 +113,7 @@ export default function ProfilePage() {
                 )}
                 <button
                   onClick={handleLogout}
-                  className="flex items-center gap-2 px-4 py-2 text-sm font-light text-gray-600 hover:text-red-600 transition-colors border border-gray-200 hover:border-red-200"
+                  className="btn-secondary"
                 >
                   <LogOut className="w-4 h-4" />
                   ออกจากระบบ
@@ -141,15 +129,15 @@ export default function ProfilePage() {
           </div>
 
           {/* Profile Form */}
-          <div className="bg-white border border-gray-100 rounded-lg p-8">
+          <div className="panel p-6 md:p-8">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-light text-gray-900 uppercase tracking-wider">
+              <h2 className="text-lg font-semibold text-green-950">
                 ข้อมูลส่วนตัว
               </h2>
               {!isEditing && (
                 <button
                   onClick={() => setIsEditing(true)}
-                  className="text-sm font-light text-gray-600 hover:text-black transition-colors"
+                  className="focus-ring rounded-md text-sm font-semibold text-green-800 hover:underline"
                 >
                   แก้ไข
                 </button>
@@ -159,7 +147,7 @@ export default function ProfilePage() {
             <div className="space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                  <label className="field-label">
                     ชื่อ
                   </label>
                   {isEditing ? (
@@ -169,16 +157,16 @@ export default function ProfilePage() {
                       onChange={(e) =>
                         setFormData({ ...formData, firstName: e.target.value })
                       }
-                      className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light bg-white"
+                      className="field"
                     />
                   ) : (
-                    <p className="text-sm font-light text-gray-900 py-2.5">
+                    <p className="py-2.5 text-sm text-green-950">
                       {formData.firstName || "-"}
                     </p>
                   )}
                 </div>
                 <div>
-                  <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                  <label className="field-label">
                     นามสกุล
                   </label>
                   {isEditing ? (
@@ -188,10 +176,10 @@ export default function ProfilePage() {
                       onChange={(e) =>
                         setFormData({ ...formData, lastName: e.target.value })
                       }
-                      className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light bg-white"
+                      className="field"
                     />
                   ) : (
-                    <p className="text-sm font-light text-gray-900 py-2.5">
+                    <p className="py-2.5 text-sm text-green-950">
                       {formData.lastName || "-"}
                     </p>
                   )}
@@ -199,19 +187,19 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                <label className="field-label">
                   อีเมล
                 </label>
                 <div className="flex items-center gap-2">
                   <Mail className="w-4 h-4 text-gray-400" />
-                  <p className="text-sm font-light text-gray-900 py-2.5">
+                  <p className="py-2.5 text-sm text-green-950">
                     {formData.email}
                   </p>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                <label className="field-label">
                   เบอร์โทรศัพท์
                 </label>
                 {isEditing ? (
@@ -223,13 +211,13 @@ export default function ProfilePage() {
                       onChange={(e) =>
                         setFormData({ ...formData, phone: e.target.value })
                       }
-                      className="w-full pl-10 pr-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light bg-white"
+                      className="field pl-10"
                     />
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">
                     <Phone className="w-4 h-4 text-gray-400" />
-                    <p className="text-sm font-light text-gray-900 py-2.5">
+                    <p className="py-2.5 text-sm text-green-950">
                       {formData.phone || "-"}
                     </p>
                   </div>
@@ -237,13 +225,13 @@ export default function ProfilePage() {
               </div>
 
               <div className="border-t border-gray-100 pt-6 mt-6">
-                <h3 className="text-sm font-light text-gray-900 mb-4 uppercase tracking-wider">
+                <h3 className="mb-4 text-sm font-semibold text-green-950">
                   ที่อยู่สำหรับจัดส่ง
                 </h3>
 
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                    <label className="field-label">
                       ที่อยู่
                     </label>
                     {isEditing ? (
@@ -253,10 +241,10 @@ export default function ProfilePage() {
                           setFormData({ ...formData, address: e.target.value })
                         }
                         rows={3}
-                        className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light bg-white resize-none"
+                        className="field resize-none"
                       />
                     ) : (
-                      <p className="text-sm font-light text-gray-900 py-2.5">
+                      <p className="py-2.5 text-sm text-green-950">
                         {formData.address || "-"}
                       </p>
                     )}
@@ -264,7 +252,7 @@ export default function ProfilePage() {
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                      <label className="field-label">
                         อำเภอ/เขต
                       </label>
                       {isEditing ? (
@@ -274,16 +262,16 @@ export default function ProfilePage() {
                           onChange={(e) =>
                             setFormData({ ...formData, district: e.target.value })
                           }
-                          className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light bg-white"
+                          className="field"
                         />
                       ) : (
-                        <p className="text-sm font-light text-gray-900 py-2.5">
+                        <p className="py-2.5 text-sm text-green-950">
                           {formData.district || "-"}
                         </p>
                       )}
                     </div>
                     <div>
-                      <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                      <label className="field-label">
                         จังหวัด
                       </label>
                       {isEditing ? (
@@ -293,16 +281,16 @@ export default function ProfilePage() {
                           onChange={(e) =>
                             setFormData({ ...formData, province: e.target.value })
                           }
-                          className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light bg-white"
+                          className="field"
                         />
                       ) : (
-                        <p className="text-sm font-light text-gray-900 py-2.5">
+                        <p className="py-2.5 text-sm text-green-950">
                           {formData.province || "-"}
                         </p>
                       )}
                     </div>
                     <div>
-                      <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                      <label className="field-label">
                         รหัสไปรษณีย์
                       </label>
                       {isEditing ? (
@@ -312,10 +300,10 @@ export default function ProfilePage() {
                           onChange={(e) =>
                             setFormData({ ...formData, postalCode: e.target.value })
                           }
-                          className="w-full px-4 py-2.5 border border-gray-200 focus:outline-none focus:border-black focus:ring-0 transition-colors text-sm font-light bg-white"
+                          className="field"
                         />
                       ) : (
-                        <p className="text-sm font-light text-gray-900 py-2.5">
+                        <p className="py-2.5 text-sm text-green-950">
                           {formData.postalCode || "-"}
                         </p>
                       )}
@@ -330,7 +318,7 @@ export default function ProfilePage() {
                     type="button"
                     onClick={handleSave}
                     disabled={isSaving}
-                    className="flex-1 bg-black text-white py-3 px-4 hover:bg-gray-900 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors text-sm font-light flex items-center justify-center gap-2"
+                    className="btn-primary flex-1 disabled:cursor-not-allowed disabled:bg-gray-400"
                   >
                     <Save className="w-4 h-4" />
                     {isSaving ? "กำลังบันทึก..." : "บันทึก"}
@@ -353,7 +341,7 @@ export default function ProfilePage() {
                         });
                       }
                     }}
-                    className="flex-1 bg-white text-gray-900 py-3 px-4 hover:bg-gray-50 transition-colors text-sm font-light border border-gray-200"
+                    className="btn-secondary flex-1"
                   >
                     ยกเลิก
                   </button>

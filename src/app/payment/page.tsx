@@ -6,33 +6,31 @@ const Footer = dynamic(() => import("@/components/Footer"));
 import RightNavbar from "@/components/RightNavbar";
 import { Building2, QrCode, Globe, MessageCircle, Phone, Mail, Facebook } from "lucide-react";
 import Image from "next/image";
+import PageIntro from "@/components/PageIntro";
 
 export default function PaymentPage() {
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       <Header />
       <RightNavbar />
+      <PageIntro
+        title="วิธีการสั่งซื้อและชำระเงิน"
+        description="สั่งซื้อผ่านเว็บไซต์ LINE Facebook หรือโทรศัพท์ แล้วโอนเงินและส่งหลักฐานให้ร้าน"
+      />
       
       {/* Main Content */}
-      <div className="container-custom py-12">
+      <div className="container-custom py-10">
         <div className="max-w-4xl mx-auto">
-          {/* Page Title */}
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              วิธีการสั่งซื้อและชำระเงิน
-            </h1>
-          </div>
-
           {/* วิธีการสั่งซื้อ */}
-          <div className="bg-gray-50 rounded-lg p-6 border border-gray-200 mb-8">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-6">
+          <div className="panel mb-8 p-6">
+            <h2 className="mb-6 text-2xl font-bold text-green-950">
               วิธีการสั่งซื้อ
             </h2>
             <div className="space-y-4">
               {/* Website */}
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-10 h-10 bg-white rounded-lg flex items-center justify-center text-gray-700">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-gray-700">
                   <Globe className="w-5 h-5" />
                 </div>
                 <div className="flex-1">
@@ -50,7 +48,7 @@ export default function PaymentPage() {
 
               {/* LINE */}
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-10 h-10 bg-white rounded-lg flex items-center justify-center text-green-600">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">
                   <MessageCircle className="w-5 h-5" />
                 </div>
                 <div className="flex-1">
@@ -64,7 +62,7 @@ export default function PaymentPage() {
 
               {/* LINE SHOP */}
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-10 h-10 bg-white rounded-lg flex items-center justify-center text-green-600">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">
                   <MessageCircle className="w-5 h-5" />
                 </div>
                 <div className="flex-1">
@@ -75,7 +73,7 @@ export default function PaymentPage() {
 
               {/* Facebook */}
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-10 h-10 bg-white rounded-lg flex items-center justify-center text-blue-600">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-blue-600">
                   <Facebook className="w-5 h-5" />
                 </div>
                 <div className="flex-1">
@@ -94,7 +92,7 @@ export default function PaymentPage() {
 
               {/* Phone & Fax */}
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-10 h-10 bg-white rounded-lg flex items-center justify-center text-gray-700">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-gray-700">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div className="flex-1">
@@ -119,7 +117,7 @@ export default function PaymentPage() {
 
               {/* Email */}
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-10 h-10 bg-white rounded-lg flex items-center justify-center text-gray-700">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-gray-700">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="flex-1">
@@ -145,7 +143,7 @@ export default function PaymentPage() {
 
           {/* Payment Detail Images */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div className="panel overflow-hidden">
               <div className="relative w-full aspect-[3/4] md:aspect-[2/3]">
                 <Image
                   src="/uploads/detailpay1.jpg"
@@ -158,7 +156,7 @@ export default function PaymentPage() {
                 />
               </div>
             </div>
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div className="panel overflow-hidden">
               <div className="relative w-full aspect-[3/4] md:aspect-[2/3]">
                 <Image
                   src="/uploads/detailpay2.jpg"
@@ -174,12 +172,12 @@ export default function PaymentPage() {
           </div>
 
           {/* วิธีการชำระเงิน */}
-          <div className="bg-gray-50 rounded-lg p-6 border border-gray-200 mb-8">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-6">
+          <div className="panel mb-8 p-6">
+            <h2 className="mb-6 text-2xl font-bold text-green-950">
               วิธีการชำระเงิน
             </h2>
             <div className="space-y-4">
-              <div className="bg-white rounded-lg p-6 border border-gray-200">
+              <div className="rounded-xl bg-[#f6f8f4] p-5">
                 <div className="flex items-center gap-3 mb-4">
                   <Building2 className="w-6 h-6 text-blue-600" />
                   <h3 className="text-lg font-semibold text-gray-900">
@@ -187,7 +185,7 @@ export default function PaymentPage() {
                   </h3>
                 </div>
                 <div className="space-y-3">
-                  <div className="p-4 bg-gray-50 rounded-md">
+                  <div className="rounded-xl border border-green-900/10 bg-white p-4">
                     <p className="text-gray-700">
                       <span className="font-medium">ชื่อบัญชี:</span> เอสพี โปร ซัพพลาย
                     </p>
@@ -196,7 +194,7 @@ export default function PaymentPage() {
                       <span className="font-mono font-semibold">7100395089</span>
                     </p>
                   </div>
-                  <div className="p-4 bg-gray-50 rounded-md">
+                  <div className="rounded-xl border border-green-900/10 bg-white p-4">
                     <p className="text-gray-700">
                       <span className="font-medium">ชื่อบัญชี:</span> ร้าน เอส พี ซัพพลาย
                     </p>
@@ -211,10 +209,10 @@ export default function PaymentPage() {
           </div>
 
           {/* Payment Instructions */}
-          <div className="mb-8 rounded-lg border border-yellow-300 bg-yellow-50 p-6">
+          <div className="mb-8 rounded-2xl border border-green-800/15 bg-green-50 p-6">
             <div className="flex items-start gap-3">
               <div className="flex-shrink-0">
-                <QrCode className="w-6 h-6 text-yellow-600" />
+                <QrCode className="h-6 w-6 text-green-800" />
               </div>
               <div className="flex-1">
                 <p className="text-gray-800 leading-relaxed">

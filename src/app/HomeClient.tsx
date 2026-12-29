@@ -73,14 +73,14 @@ export default function HomeClient() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       <Header />
       <Banner />
       <RightNavbar />
       
       {/* Main Product Area */}
       <div className="container-custom py-8">
-        <div className="flex flex-col md:flex-row gap-6">
+        <div className="flex flex-col gap-6 md:flex-row md:items-start">
           {/* Left Sidebar */}
           <div className="w-full md:w-64 flex-shrink-0">
             <Sidebar 
@@ -196,7 +196,7 @@ export default function HomeClient() {
                       sizes="(max-width: 768px) 80vw, 32vw"
                       loading="lazy"
                       unoptimized={banner.gif}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain"
                     />
                   </div>
                 ))}

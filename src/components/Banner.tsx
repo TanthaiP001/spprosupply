@@ -1,12 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
+import { useHighlightProducts } from "@/hooks/useProducts";
+import { productPath } from "@/lib/paths";
 
 export default function Banner() {
   const router = useRouter();
   const [keyword, setKeyword] = useState("");
+  const { products, isLoading } = useHighlightProducts();
+  const featured = products.slice(0, 4);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,58 +28,85 @@ export default function Banner() {
   };
 
   return (
-    <section
-      aria-label="ค้นหาสินค้า"
-      className="relative h-[320px] w-full overflow-hidden bg-gray-200 md:h-[400px] lg:h-[450px]"
-    >
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url(/banner/banner-header.png)" }}
-        role="img"
-        aria-label="สินค้าสร้างสรรค์ นวัตกรรมสุขภาพ"
-      >
-        <div className="absolute inset-0 bg-black/40" />
+    <section aria-label="ค้นหาสินค้า" className="border-b border-green-900/10 bg-white">
+      <div className="container-custom pt-5 md:pt-6">
+        <div className="overflow-hidden rounded-2xl border border-green-900/10 bg-[#f7faf6]">
+          <Image
+            src="/banner/sp.jpg"
+            alt="เอส พี โปร ซัพพลาย สินค้าสร้างสรรค์ นวัตกรรมสุขภาพ"
+            width={1050}
+            height={180}
+            sizes="(max-width: 1240px) 100vw, 1240px"
+            priority
+            className="h-auto w-full object-contain"
+          />
+        </div>
       </div>
 
-      <div className="container-custom relative z-10 flex h-full items-center">
-        <div className="flex w-full flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-          <div className="text-white">
-            <h1 className="mb-3 text-[1.75rem] font-bold leading-tight text-white drop-shadow-lg text-balance sm:text-4xl md:text-5xl lg:text-6xl">
-              สื่อสุขศึกษาและอุปกรณ์สาธารณสุข
-            </h1>
-            <p className="text-base text-white drop-shadow-md md:text-xl lg:text-2xl">
-              วงล้อ BMI แผ่นทดสอบสายตา และสื่อการเรียนรู้ด้านสุขภาพ
-            </p>
-          </div>
+      <div className="container-custom grid items-center gap-8 py-8 md:grid-cols-[1.15fr_0.85fr] md:py-10">
+        <div>
+          <h1 className="max-w-xl text-balance text-3xl font-bold leading-tight tracking-tight text-green-950 md:text-4xl">
+            สื่อสุขศึกษาและอุปกรณ์สาธารณสุข
+          </h1>
+          <p className="mt-3 max-w-lg text-base leading-relaxed text-[#3d4d42]">
+            วงล้อ BMI แผ่นทดสอบสายตา โมเดลอาหาร และสื่อการเรียนรู้ด้านสุขภาพ สำหรับโรงเรียนและหน่วยงานสาธารณสุข
+          </p>
 
-          <div className="w-full md:w-auto md:min-w-[340px] lg:min-w-[400px]">
-            <form
-              onSubmit={handleSubmit}
-              className="flex items-center gap-2 rounded-lg bg-white p-2 shadow-lg"
-              role="search"
-            >
-              <label htmlFor="home-search" className="sr-only">
-                ค้นหาสินค้า
-              </label>
-              <input
-                id="home-search"
-                type="search"
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-                placeholder="ค้นหาสินค้าใน Spprosupply"
-                className="focus-ring min-h-11 flex-1 rounded-md px-4 py-2 text-gray-800 placeholder:text-gray-500"
-                autoComplete="off"
-              />
-              <button
-                type="submit"
-                className="focus-ring flex min-h-11 items-center gap-2 rounded-md bg-green-700 px-5 py-2 text-sm font-medium text-white shadow-md transition-colors hover:bg-green-800"
-              >
-                <Search className="h-4 w-4" aria-hidden="true" />
-                ค้นหา
-              </button>
-            </form>
+          <form onSubmit={handleSubmit} className="mt-6 flex max-w-xl items-center gap-2" role="search">
+            <label htmlFor="home-search" className="sr-only">
+              ค้นหาสินค้า
+            </label>
+            <input
+              id="home-search"
+              type="search"
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+              placeholder="ค้นหาชื่อสินค้า"
+              className="field min-h-12 flex-1"
+              autoComplete="off"
+            />
+            <button type="submit" className="btn-primary min-h-12 px-5">
+              <Search className="h-4 w-4" aria-hidden="true" />
+              ค้นหา
+            </button>
+          </form>
+
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link href="/products" className="btn-primary">
+              ดูสินค้าทั้งหมด
+            </Link>
+            <Link href="/payment" className="btn-secondary">
+              วิธีสั่งซื้อ
+            </Link>
           </div>
         </div>
+
+        {(isLoading || featured.length > 0) && (
+          <div className="grid grid-cols-2 gap-3">
+            {featured.length > 0
+              ? featured.map((product) => (
+                  <Link
+                    key={product.id}
+                    href={productPath(product)}
+                    className="focus-ring group overflow-hidden rounded-2xl border border-green-900/10 bg-[#f3f6f2]"
+                  >
+                    <div className="flex aspect-square items-center justify-center p-3">
+                      <Image
+                        src={product.image}
+                        alt={product.name}
+                        width={320}
+                        height={320}
+                        sizes="(max-width: 768px) 45vw, 220px"
+                        className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      />
+                    </div>
+                  </Link>
+                ))
+              : Array.from({ length: 4 }).map((_, index) => (
+                  <div key={index} className="aspect-square animate-pulse rounded-2xl bg-[#e7eee6]" />
+                ))}
+          </div>
+        )}
       </div>
     </section>
   );

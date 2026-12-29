@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import RightNavbar from "@/components/RightNavbar";
 import ProductGrid from "@/components/ProductGrid";
 import CategorySidebar from "@/components/CategorySidebar";
+import PageIntro from "@/components/PageIntro";
 import { useProducts } from "@/hooks/useProducts";
 import { useCategories } from "@/hooks/useCategories";
 
@@ -71,31 +72,14 @@ function ProductsContent() {
   const categoryName = currentCategory?.name || "สินค้าทั้งหมด";
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       <Header />
       <RightNavbar />
 
-      {/* Banner Section */}
-      <div className="relative w-full h-48 md:h-64 overflow-hidden bg-gray-50">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: "url(/banner/banner-header.png)",
-          }}
-        >
-          <div className="absolute inset-0 bg-black/40"></div>
-        </div>
-        <div className="relative z-10 container-custom h-full flex items-center">
-          <div className="text-white">
-            <h1 className="text-3xl md:text-5xl font-light mb-2 tracking-tight">
-              {categoryName}
-            </h1>
-            <p className="text-base md:text-xl font-light text-white/90">
-              เลือกซื้อสื่อสุขศึกษาและอุปกรณ์สาธารณสุขจาก SP Pro Supply
-            </p>
-          </div>
-        </div>
-      </div>
+      <PageIntro
+        title={categoryName}
+        description="เลือกซื้อสื่อสุขศึกษาและอุปกรณ์สาธารณสุขจาก SP Pro Supply"
+      />
 
       {/* Main Product Area */}
       <div className="container-custom py-6 md:py-12">
@@ -131,17 +115,17 @@ function ProductsContent() {
                 value={searchInput}
                 onChange={(event) => setSearchInput(event.target.value)}
                 placeholder="ค้นหาชื่อสินค้า"
-                className="focus-ring min-h-11 flex-1 rounded-md border border-gray-200 px-4 text-sm text-gray-900"
+                className="field min-h-11 flex-1"
               />
               <button
                 type="submit"
-                className="focus-ring min-h-11 rounded-md bg-green-700 px-4 text-sm font-medium text-white hover:bg-green-800"
+                className="btn-primary"
               >
                 ค้นหา
               </button>
             </form>
             <div className="mb-4 md:mb-8">
-              <p className="text-sm font-light text-gray-500">
+              <p className="text-sm text-[#3d4d42]">
                 {isLoading ? (
                   <span className="inline-block h-4 w-28 bg-gray-200 rounded animate-pulse align-middle" />
                 ) : (
@@ -153,8 +137,8 @@ function ProductsContent() {
                       </span>
                     )}
                     {totalPages > 1 && (
-                      <span className="ml-2">
-                        (หน้า {currentPage} จาก {totalPages})
+                      <span>
+                        {" "}(หน้า {currentPage} จาก {totalPages})
                       </span>
                     )}
                   </>
@@ -187,10 +171,9 @@ function ProductsContent() {
                 )}
               </>
             ) : (
-              <div className="text-center py-16">
-                <p className="text-gray-500 text-lg font-light">
-                  ไม่พบสินค้าในหมวดหมู่นี้
-                </p>
+              <div className="panel px-6 py-16 text-center">
+                <p className="text-lg font-medium text-green-950">ไม่พบสินค้าในหมวดหมู่นี้</p>
+                <p className="mt-2 text-sm text-[#3d4d42]">ลองเปลี่ยนหมวดหมู่ หรือค้นหาด้วยชื่อสินค้า</p>
               </div>
             )}
           </main>
@@ -206,10 +189,10 @@ export default function ProductsClient() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-white">
+        <div className="min-h-screen">
           <Header />
           <RightNavbar />
-          <div className="relative w-full h-48 md:h-64 overflow-hidden bg-gray-200 animate-pulse" />
+          <div className="h-36 animate-pulse bg-white" />
         </div>
       }
     >

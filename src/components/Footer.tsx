@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FACEBOOK_URL } from "@/lib/site";
 
-const linkClass = "focus-ring rounded-sm text-sm text-white/90 transition-colors hover:text-white";
+const linkClass = "focus-ring rounded-sm text-sm text-white/85 transition-colors hover:text-white";
 
 const shopLinks = [
   { href: "/products", label: "สินค้าทั้งหมด" },
@@ -14,12 +14,19 @@ const shopLinks = [
 const supportLinks = [
   { href: "/contact", label: "ติดต่อเรา" },
   { href: "/cart", label: "ตะกร้าสินค้า" },
+  { href: "/login", label: "เข้าสู่ระบบ" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-green-700/30 bg-gradient-to-br from-green-900 via-green-800 to-green-900 py-12">
+    <footer className="mt-8 border-t border-green-900/10 bg-green-950 py-12 text-white">
       <div className="container-custom">
+        <div className="mb-10 max-w-xl">
+          <p className="text-lg font-semibold">SP Pro Supply</p>
+          <p className="mt-2 text-sm leading-relaxed text-white/75">
+            สื่อสุขศึกษาและอุปกรณ์สาธารณสุข สั่งซื้อได้ทางเว็บไซต์ โทร 081-011-6699 หรือ LINE
+          </p>
+        </div>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <div>
             <h2 className="mb-4 text-sm font-semibold text-white">ช้อปปิ้ง</h2>

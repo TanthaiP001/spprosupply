@@ -35,9 +35,7 @@ export default function MemberLogin() {
   if (isAuthenticated && user) {
     return (
       <div className="border-t border-gray-100 pt-8 mt-8">
-        <h3 className="text-base font-light text-gray-900 mb-6 tracking-wide uppercase">
-          ระบบสมาชิก
-        </h3>
+        <h3 className="mb-4 text-sm font-semibold text-green-900">ระบบสมาชิก</h3>
         <div className="space-y-4">
           <div className="p-4 bg-gray-50 rounded-lg border border-gray-100">
             <p className="text-sm font-light text-gray-900 mb-1">
@@ -58,11 +56,11 @@ export default function MemberLogin() {
 
   return (
     <div className="border-t border-gray-100 pt-8 mt-8">
-      <h3 className="text-base font-light text-gray-900 mb-6 tracking-wide uppercase">ระบบสมาชิก</h3>
+      <h3 className="mb-4 text-sm font-semibold text-green-900">ระบบสมาชิก</h3>
       
       <form onSubmit={handleLogin} className="space-y-5">
         <div>
-          <label htmlFor="sidebar-login-email" className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+          <label htmlFor="sidebar-login-email" className="field-label">
             ชื่อผู้ใช้/อีเมล
           </label>
           <div className="relative">
@@ -80,7 +78,7 @@ export default function MemberLogin() {
         </div>
 
         <div>
-          <label htmlFor="sidebar-login-password" className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+          <label htmlFor="sidebar-login-password" className="field-label">
             รหัสผ่าน
           </label>
           <div className="relative">
@@ -99,7 +97,7 @@ export default function MemberLogin() {
 
         <button
           type="submit"
-          className="focus-ring w-full rounded-md border border-green-800 bg-green-700 py-2.5 px-4 text-sm font-medium text-white transition-colors hover:bg-green-800"
+          className="btn-primary w-full"
         >
           เข้าสู่ระบบ
         </button>
@@ -112,7 +110,7 @@ export default function MemberLogin() {
 
         <Link
           href="/register"
-          className="focus-ring block w-full rounded-md border border-gray-200 bg-white py-2.5 px-4 text-center text-sm font-medium text-gray-900 transition-colors hover:bg-gray-50"
+          className="btn-secondary w-full"
         >
           สมัครสมาชิก
         </Link>
