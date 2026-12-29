@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import Header from "@/components/Header";
@@ -20,6 +20,13 @@ function ProductsContent() {
   const router = useRouter();
   const categoryParam = searchParams.get("category") || "";
   const searchQuery = searchParams.get("q") || "";
+  const [searchInput, setSearchInput] = useState(searchQuery);
+
+  useEffect(() => {
+    if (window.location.hash === "#product-search") {
+      document.getElementById("product-search-input")?.focus();
+    }
+  }, []);
   const pageParam = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
 
   const { categories } = useCategories();
@@ -52,6 +59,7 @@ function ProductsContent() {
     const params = new URLSearchParams();
     if (category) params.set("category", category.slug);
     const query = params.toString();
+    setSearchInput("");
     router.push(query ? `/products?${query}` : "/products", { scroll: false });
   };
 
@@ -72,8 +80,7 @@ function ProductsContent() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage:
-              "url(https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1920)",
+            backgroundImage: "url(/banner/banner-header.png)",
           }}
         >
           <div className="absolute inset-0 bg-black/40"></div>
@@ -101,6 +108,38 @@ function ProductsContent() {
           </div>
 
           <main className="min-w-0 flex-1">
+            <form
+              id="product-search"
+              role="search"
+              className="mb-4 flex gap-2"
+              onSubmit={(event) => {
+                event.preventDefault();
+                const params = new URLSearchParams();
+                if (currentCategory) params.set("category", currentCategory.slug);
+                const query = searchInput.trim();
+                if (query) params.set("q", query);
+                const next = params.toString();
+                router.push(next ? `/products?${next}` : "/products", { scroll: false });
+              }}
+            >
+              <label htmlFor="product-search-input" className="sr-only">
+                ค้นหาสินค้า
+              </label>
+              <input
+                id="product-search-input"
+                type="search"
+                value={searchInput}
+                onChange={(event) => setSearchInput(event.target.value)}
+                placeholder="ค้นหาชื่อสินค้า"
+                className="focus-ring min-h-11 flex-1 rounded-md border border-gray-200 px-4 text-sm text-gray-900"
+              />
+              <button
+                type="submit"
+                className="focus-ring min-h-11 rounded-md bg-green-700 px-4 text-sm font-medium text-white hover:bg-green-800"
+              >
+                ค้นหา
+              </button>
+            </form>
             <div className="mb-4 md:mb-8">
               <p className="text-sm font-light text-gray-500">
                 {isLoading ? (

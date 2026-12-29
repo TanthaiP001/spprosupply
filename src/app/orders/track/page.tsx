@@ -149,10 +149,11 @@ export default function TrackOrderPage() {
           <div className="bg-white border border-gray-200 rounded-lg p-6 mb-8">
             <form onSubmit={handleSearch} className="flex gap-4">
               <div className="flex-1">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="order-number" className="block text-sm font-medium text-gray-700 mb-2">
                   หมายเลขคำสั่งซื้อ
                 </label>
                 <input
+                  id="order-number"
                   type="text"
                   value={orderNumber}
                   onChange={(e) => setOrderNumber(e.target.value.toUpperCase())}
@@ -164,7 +165,7 @@ export default function TrackOrderPage() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="px-6 py-3 bg-black text-white rounded-md hover:bg-gray-900 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
+                  className="flex min-h-11 items-center gap-2 rounded-md bg-green-700 px-6 py-3 text-white transition-colors hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-gray-400"
                 >
                   <Search className="w-5 h-5" />
                   {isLoading ? "กำลังค้นหา..." : "ค้นหา"}

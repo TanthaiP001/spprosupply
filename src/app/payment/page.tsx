@@ -211,7 +211,7 @@ export default function PaymentPage() {
           </div>
 
           {/* Payment Instructions */}
-          <div className="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-lg mb-8">
+          <div className="mb-8 rounded-lg border border-yellow-300 bg-yellow-50 p-6">
             <div className="flex items-start gap-3">
               <div className="flex-shrink-0">
                 <QrCode className="w-6 h-6 text-yellow-600" />

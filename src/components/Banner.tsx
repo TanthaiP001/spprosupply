@@ -38,11 +38,11 @@ export default function Banner() {
       <div className="container-custom relative z-10 flex h-full items-center">
         <div className="flex w-full flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div className="text-white">
-            <h1 className="mb-3 text-4xl font-bold leading-tight drop-shadow-lg text-balance md:text-5xl lg:text-6xl">
-              สินค้าสร้างสรรค์
+            <h1 className="mb-3 text-[1.75rem] font-bold leading-tight text-white drop-shadow-lg text-balance sm:text-4xl md:text-5xl lg:text-6xl">
+              สื่อสุขศึกษาและอุปกรณ์สาธารณสุข
             </h1>
-            <p className="text-lg drop-shadow-md md:text-xl lg:text-2xl">
-              นวัตกรรมสุขภาพ
+            <p className="text-base text-white drop-shadow-md md:text-xl lg:text-2xl">
+              วงล้อ BMI แผ่นทดสอบสายตา และสื่อการเรียนรู้ด้านสุขภาพ
             </p>
           </div>
 

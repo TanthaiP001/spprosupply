@@ -19,7 +19,7 @@ export default function ContactUsPage() {
         <div 
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: "url(https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1920)",
+            backgroundImage: "url(/banner/banner-header.png)",
           }}
         >
           <div className="absolute inset-0 bg-black/50"></div>
@@ -87,9 +87,9 @@ export default function ContactUsPage() {
                   <MapPin className="w-6 h-6 text-gray-700" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                  <h2 className="text-lg font-semibold text-gray-900 mb-2">
                     ที่อยู่
-                  </h3>
+                  </h2>
                   <p className="text-gray-600 leading-relaxed">
                     {contactInfo.address}
                   </p>
@@ -104,9 +104,9 @@ export default function ContactUsPage() {
                   <Phone className="w-6 h-6 text-gray-700" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                  <h2 className="text-lg font-semibold text-gray-900 mb-2">
                     เบอร์โทรศัพท์
-                  </h3>
+                  </h2>
                   <div className="space-y-1">
                     {contactInfo.phone.split(", ").map((phone, index) => (
                       <a
@@ -130,9 +130,9 @@ export default function ContactUsPage() {
                     <Printer className="w-6 h-6 text-gray-700" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                    <h2 className="text-lg font-semibold text-gray-900 mb-2">
                       แฟกซ์
-                    </h3>
+                    </h2>
                     <p className="text-gray-600">
                       {contactInfo.fax}
                     </p>
@@ -148,9 +148,9 @@ export default function ContactUsPage() {
                   <Mail className="w-6 h-6 text-gray-700" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                  <h2 className="text-lg font-semibold text-gray-900 mb-2">
                     อีเมล
-                  </h3>
+                  </h2>
                   <div className="space-y-1">
                     {contactInfo.email.split(", ").map((email, index) => (
                       <a
@@ -174,9 +174,9 @@ export default function ContactUsPage() {
                     <Globe className="w-6 h-6 text-gray-700" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                    <h2 className="text-lg font-semibold text-gray-900 mb-2">
                       เว็บไซต์
-                    </h3>
+                    </h2>
                     <a
                       href={contactInfo.website}
                       target="_blank"
@@ -198,9 +198,9 @@ export default function ContactUsPage() {
                     <MessageCircle className="w-6 h-6 text-gray-700" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                    <h2 className="text-lg font-semibold text-gray-900 mb-2">
                       Line ID
-                    </h3>
+                    </h2>
                     <a
                       href={`https://line.me/ti/p/~${contactInfo.lineId}`}
                       target="_blank"
@@ -221,9 +221,9 @@ export default function ContactUsPage() {
                   <Clock className="w-6 h-6 text-gray-700" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                  <h2 className="text-lg font-semibold text-gray-900 mb-2">
                     เวลาทำการ
-                  </h3>
+                  </h2>
                   <div className="text-gray-600 space-y-1">
                     {contactInfo.businessHours.map((hours, index) => (
                       <p key={index}>{hours}</p>
@@ -237,9 +237,9 @@ export default function ContactUsPage() {
           {/* Additional Information */}
           {contactInfo.additionalInfo && (
             <div className="bg-gray-50 rounded-lg p-6 border border-gray-200 mb-12">
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">
+              <h2 className="text-lg font-semibold text-gray-900 mb-3">
                 ข้อมูลเพิ่มเติม
-              </h3>
+              </h2>
               <p className="text-gray-600 leading-relaxed">
                 {contactInfo.additionalInfo}
               </p>
@@ -249,9 +249,9 @@ export default function ContactUsPage() {
           {/* Social Media Links */}
           {contactInfo.socialMedia && contactInfo.socialMedia.length > 0 && (
             <div className="text-center">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              <h2 className="text-lg font-semibold text-gray-900 mb-4">
                 ติดตามเรา
-              </h3>
+              </h2>
               <div className="flex justify-center gap-4">
                 {contactInfo.socialMedia.map((social, index) => {
                   const renderIcon = () => {

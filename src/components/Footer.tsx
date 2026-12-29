@@ -22,7 +22,7 @@ export default function Footer() {
       <div className="container-custom">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <div>
-            <h3 className="mb-4 text-sm font-semibold text-white">ช้อปปิ้ง</h3>
+            <h2 className="mb-4 text-sm font-semibold text-white">ช้อปปิ้ง</h2>
             <ul className="space-y-2">
               {shopLinks.map((link) => (
                 <li key={link.href}>
@@ -35,7 +35,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-semibold text-white">ช่วยเหลือ</h3>
+            <h2 className="mb-4 text-sm font-semibold text-white">ช่วยเหลือ</h2>
             <ul className="space-y-2">
               {supportLinks.map((link) => (
                 <li key={link.href}>
@@ -48,7 +48,7 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col items-start md:items-end">
-            <h3 className="mb-4 text-sm font-semibold text-white">ติดตามเรา</h3>
+            <h2 className="mb-4 text-sm font-semibold text-white">ติดตามเรา</h2>
             <a
               href={FACEBOOK_URL}
               target="_blank"

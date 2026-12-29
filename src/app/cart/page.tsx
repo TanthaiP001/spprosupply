@@ -770,7 +770,7 @@ export default function CartPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-black text-white py-4 px-6 hover:bg-gray-900 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors text-sm font-light flex items-center justify-center gap-2"
+                  className="flex w-full items-center justify-center gap-2 rounded-md bg-green-700 px-6 py-4 text-sm font-medium text-white transition-colors hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-gray-400"
                 >
                   {isSubmitting ? (
                     <>

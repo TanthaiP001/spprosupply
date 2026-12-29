@@ -78,8 +78,8 @@ export default function DownloadSection() {
               </div>
             </button>
             <div className="flex-1 min-w-0">
-              <div className="text-sm font-light text-gray-900 mb-0.5">ใบ Certificate</div>
-              <div className="text-xs text-gray-500">ดาวน์โหลดใบรับรอง</div>
+              <div className="text-sm font-medium text-gray-900 mb-0.5">ใบรับรอง</div>
+              <div className="text-xs text-gray-600">ดูใบรับรองของร้าน</div>
             </div>
             <button
               onClick={(e) => handleDownload("certificate", e)}

@@ -62,12 +62,13 @@ export default function MemberLogin() {
       
       <form onSubmit={handleLogin} className="space-y-5">
         <div>
-          <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+          <label htmlFor="sidebar-login-email" className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
             ชื่อผู้ใช้/อีเมล
           </label>
           <div className="relative">
             <User className="absolute left-3.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
             <input
+              id="sidebar-login-email"
               type="text"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -79,12 +80,13 @@ export default function MemberLogin() {
         </div>
 
         <div>
-          <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+          <label htmlFor="sidebar-login-password" className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
             รหัสผ่าน
           </label>
           <div className="relative">
             <Lock className="absolute left-3.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
             <input
+              id="sidebar-login-password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}

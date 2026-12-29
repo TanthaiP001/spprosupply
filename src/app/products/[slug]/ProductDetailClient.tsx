@@ -84,7 +84,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
               height={1200}
               sizes="(max-width: 1024px) 100vw, 50vw"
               priority
-              className="w-full h-full object-cover"
+              className="h-full w-full object-contain p-4"
             />
             {product.tag && (
               <div className="absolute top-4 right-4 bg-white px-3 py-1.5 rounded text-xs font-medium text-gray-700 border border-gray-200">
@@ -127,7 +127,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
         {/* Product Info */}
         <div className="space-y-6">
           <div>
-            <h1 className="text-3xl md:text-4xl font-light text-gray-900 mb-4 tracking-tight">
+            <h1 className="mb-3 text-2xl font-semibold tracking-tight text-gray-900 md:text-4xl">
               {product.name}
             </h1>
 
@@ -142,24 +142,48 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
               </div>
             )}
 
-            <div className="text-4xl font-light text-gray-900 mb-6 tracking-tight">
+            <p className="text-3xl font-bold tracking-tight text-green-900 md:text-4xl">
               {formatPrice(product.price)}
-            </div>
+            </p>
           </div>
 
-          {/* Description */}
+          <div className="relative flex gap-3">
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              disabled={isAddingToCart}
+              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-md bg-green-700 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <ShoppingCart className="h-5 w-5" />
+              {isAddingToCart ? "กำลังเพิ่ม..." : "เพิ่มลงตะกร้า"}
+            </button>
+            <button
+              type="button"
+              onClick={handleBuyNow}
+              className="flex min-h-12 flex-1 items-center justify-center rounded-md border border-green-700 bg-white px-4 py-3 text-sm font-semibold text-green-800 transition-colors hover:bg-green-50"
+            >
+              ซื้อเลย
+            </button>
+
+            {showAddedMessage && (
+              <div className="absolute -top-12 left-0 right-0 flex items-center justify-center gap-2 rounded-md bg-green-700 px-4 py-2 text-sm text-white">
+                <Check className="h-4 w-4" />
+                เพิ่มสินค้าลงตะกร้าเรียบร้อยแล้ว
+              </div>
+            )}
+          </div>
+
           <div className="border-t border-gray-100 pt-6">
-            <h2 className="text-sm font-light text-gray-900 mb-3 uppercase tracking-wider">
+            <h2 className="mb-3 text-base font-semibold text-gray-900">
               คำอธิบายสินค้า
             </h2>
-            <p className="text-sm font-light text-gray-600 leading-relaxed whitespace-pre-line">
+            <p className="whitespace-pre-line text-sm leading-relaxed text-gray-700">
               {product.description || `${product.name} เป็นสินค้าคุณภาพสูงที่ออกแบบมาเพื่อตอบสนองความต้องการของคุณ ด้วยคุณสมบัติที่โดดเด่นและราคาที่เหมาะสม ทำให้เป็นตัวเลือกที่ดีสำหรับการใช้งานในชีวิตประจำวัน`}
             </p>
           </div>
 
-          {/* Features */}
           <div className="border-t border-gray-100 pt-6">
-            <h2 className="text-sm font-light text-gray-900 mb-4 uppercase tracking-wider">
+            <h2 className="mb-4 text-base font-semibold text-gray-900">
               คุณสมบัติ
             </h2>
             <ul className="space-y-2">
@@ -168,38 +192,13 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                 "ออกแบบทันสมัย สวยงาม",
                 "ใช้งานง่าย สะดวก",
                 "รับประกันคุณภาพ",
-              ].map((feature, index) => (
-                <li key={index} className="flex items-center gap-2 text-sm font-light text-gray-600">
-                  <Check className="w-4 h-4 text-gray-400 flex-shrink-0" />
+              ].map((feature) => (
+                <li key={feature} className="flex items-center gap-2 text-sm text-gray-700">
+                  <Check className="h-4 w-4 shrink-0 text-green-700" />
                   {feature}
                 </li>
               ))}
             </ul>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex gap-4 pt-6 border-t border-gray-100 relative">
-            <button
-              onClick={handleAddToCart}
-              disabled={isAddingToCart}
-              className="flex-1 bg-black text-white py-4 px-6 hover:bg-gray-900 transition-colors text-sm font-light flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <ShoppingCart className="w-5 h-5" />
-              {isAddingToCart ? "กำลังเพิ่ม..." : "เพิ่มลงตะกร้า"}
-            </button>
-            <button
-              onClick={handleBuyNow}
-              className="flex-1 bg-white text-black py-4 px-6 hover:bg-gray-50 transition-colors text-sm font-light border border-gray-300"
-            >
-              ซื้อเลย
-            </button>
-
-            {showAddedMessage && (
-              <div className="absolute -top-12 left-0 right-0 bg-green-700 text-white py-2 px-4 rounded-md text-sm font-light flex items-center justify-center gap-2 transition-all duration-300 opacity-100">
-                <Check className="w-4 h-4" />
-                เพิ่มสินค้าลงตะกร้าเรียบร้อยแล้ว
-              </div>
-            )}
           </div>
 
           {/* Additional Info */}

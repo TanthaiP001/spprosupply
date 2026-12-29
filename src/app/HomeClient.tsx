@@ -173,9 +173,12 @@ export default function HomeClient() {
               })()}
             </div>
 
-            {/* Homepage Banners Section */}
-            <div className="content-auto mt-12">
-              <div className="grid grid-cols-1 gap-4">
+            {/* Promotional banners: one horizontal row so products stay the focus */}
+            <section className="content-auto mt-12" aria-labelledby="promo-heading">
+              <h2 id="promo-heading" className="section-heading mb-4">
+                โปรโมชันและสื่อแนะนำ
+              </h2>
+              <div className="scrollbar-hide -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:px-0">
                 {[
                   { src: "/homepage-banner/1411394429.gif", gif: true, alt: "โปรโมชั่นสินค้าสุขภาพ" },
                   { src: "/homepage-banner/1622742199.gif", gif: true, alt: "สินค้านวัตกรรมสุขภาพ" },
@@ -184,21 +187,21 @@ export default function HomeClient() {
                   { src: "/homepage-banner/565772067.gif", gif: true, alt: "สินค้าแนะนำ" },
                   { src: "/homepage-banner/597570734.jpg", gif: false, alt: "แบนเนอร์สินค้าสุขภาพ" },
                 ].map((banner) => (
-                  <div key={banner.src} className="relative w-full overflow-hidden rounded-lg">
+                  <div key={banner.src} className="relative h-36 w-[78%] shrink-0 snap-start overflow-hidden rounded-lg bg-gray-50 sm:h-44 sm:w-[46%] md:h-48 md:w-[32%]">
                     <Image
                       src={banner.src}
                       alt={banner.alt}
                       width={1200}
                       height={400}
-                      sizes="(max-width: 768px) 100vw, 1200px"
+                      sizes="(max-width: 768px) 80vw, 32vw"
                       loading="lazy"
                       unoptimized={banner.gif}
-                      className="w-full h-auto"
+                      className="h-full w-full object-cover"
                     />
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
           </main>
         </div>
       </div>

@@ -86,12 +86,13 @@ export default function LoginPage() {
               )}
 
               <div>
-                <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                <label htmlFor="login-email" className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
                   ชื่อผู้ใช้/อีเมล
                 </label>
                 <div className="relative">
                   <User className="absolute left-3.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <input
+                    id="login-email"
                     type="text"
                     required
                     value={email}
@@ -103,12 +104,13 @@ export default function LoginPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
+                <label htmlFor="login-password" className="block text-xs font-light text-gray-500 mb-2.5 uppercase tracking-wider">
                   รหัสผ่าน
                 </label>
                 <div className="relative">
                   <Lock className="absolute left-3.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <input
+                    id="login-password"
                     type="password"
                     required
                     value={password}
@@ -122,7 +124,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-black text-white py-3 px-4 hover:bg-gray-900 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors text-sm font-light border border-black"
+                className="w-full rounded-md bg-green-700 py-3 px-4 text-sm font-medium text-white transition-colors hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-gray-400"
               >
                 {isLoading ? "กำลังเข้าสู่ระบบ..." : "เข้าสู่ระบบ"}
               </button>
